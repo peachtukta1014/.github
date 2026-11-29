@@ -24,7 +24,7 @@ minis-tools ▶ ws_exec {"command": "<shell command>"}
   `ws_exec {"command": "...", "root": true}` — audited to `/var/log/ws-exec.log` with `user=root`.
 - Fallback if the tunnel will not open: `om-ssh` directly (large/raw/interactive) or
   `ws_exec` (small/structured) - `bin/route.py resolve --lane L --class C` names the route.
-  There is no `vm_exec`: the gate holds no shell (`registry/transports.json` rules).
+  The gate holds no shell (`registry/transports.json` rules).
 
 ## 2. Where the device pieces live
 
@@ -35,7 +35,7 @@ minis-tools ▶ ws_exec {"command": "<shell command>"}
 | Order work | `ws_dispatch.py` |
 | Close work | `ws_complete.py` |
 | Message only | `sse_dispatch.py` |
-| Chat ping | `bin/peach_report.py` (direct message); `sse_ping.py` retired 2026-11-27 |
+| Chat ping | `bin/peach_report.py` (direct message) |
 | Board | `bin/wo.py status` (computed from pads; no stored board) |
 | One-entry CLI | `wo-loop` |
 | Bridge heal | `$HQ_ROOT/tools/bridge-check/bridge_open_event.sh` |
