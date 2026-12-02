@@ -29,19 +29,32 @@ PlantUML can generate diagrams as plain text (ASCII art) instead of images. This
 - Documentation that needs to be version-controlled
 - Environments where graphical tools aren't available
 
-## Installation
+## Installation — already done on this VM (do not install anything)
+
+`plantuml` is installed on the VM (Alpine package, a wrapper around the jar). Nothing to
+`brew install`, `apt-get install` or `wget` here, and there is no `sudo` on the VM.
+The device (iSH) does **not** have it: never try to render diagrams locally.
+
+## The one door: run it through the gate
 
 ```bash
-# macOS
-brew install plantuml
+# inline source
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--text","@startuml
+A -> B : hi
+@enduml"]}
 
-# Linux (varies by distro)
-sudo apt-get install plantuml  # Ubuntu/Debian
-sudo yum install plantuml      # RHEL/CentOS
+# from a file on the VM
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--file","/tmp/d.puml"]}
 
-# Or download JAR directly
-wget https://github.com/plantuml/plantuml/releases/download/v1.2024.0/plantuml-1.2024.0.jar
+# plain ASCII instead of Unicode box art
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--file","/tmp/d.puml","--ascii"]}
+
+# syntax check only (no diagram)
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--check","--file","/tmp/d.puml"]}
 ```
+
+Raw shell (`plantuml -utxt d.puml`) also works, but only over `ws_exec`/`om-ssh` — the gate
+is the registered door, shell is the fallback.
 
 ## Output Formats
 
@@ -67,16 +80,18 @@ Alice -> Bob : Is it ok?
 ### 2. Generate ASCII Art
 
 ```bash
-# Standard ASCII output
-plantuml -txt diagram.puml
-
-# Unicode-enhanced output (better looking)
-plantuml -utxt diagram.puml
-
-# Using JAR directly
-java -jar plantuml.jar -txt diagram.puml
-java -jar plantuml.jar -utxt diagram.puml
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--file","diagram.puml","--ascii"]}
+tools_run {"id":"tools.bin.plantuml-ascii","args":["--file","diagram.puml"]}   # -utxt default
 ```
+
+| Flag (tool) | PlantUML flag | Output |
+| --- | --- | --- |
+| (default) | `-utxt` | Unicode box drawing — best looking |
+| `--ascii` | `-txt` | pure ASCII, safe for any terminal |
+| `--check` | `-checkonly` | syntax only |
+
+`java -jar plantuml.jar` is **not** a thing here — there is no jar path to point at; the
+package wrapper is the entry point.
 
 ### 3. View Output
 
