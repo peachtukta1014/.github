@@ -20,7 +20,6 @@ Use the HQ VM as the execution and durable-state authority. Treat Open Minis as 
 
 1. Resolve the session lane with `lane-id`; never guess an ambiguous lane.
 2. Resolve each operation through `registry/transports.json` and the registered MCP capability. Do not hard-code `minis-tools`, `vm-hq-gate`, WS, Tailscale, a host, or a credential into a lane boost.
-3. If the bridge is unhealthy or a wake trigger is received, run `bridge-check` once. It handles health/recovery/push-wake only; it does not own work-order state.
 4. Boot before reading lane state: `lane-boot <lane>`.
 5. Read only the boot-reported scope, protocol index, pad, and board paths.
 6. Use the resolved VM execution capability for bounded shell work. Use `wo-loop` for boot, board, pad, dispatch, report, item, and closeout. Do not use the work-order facade as an unbounded shell.
