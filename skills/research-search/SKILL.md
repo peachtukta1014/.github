@@ -6,6 +6,15 @@ tags: [4. Research, vm, KEEP, OpenMinis/MinisSkills, exa]
 
 # Research Search (Exa MCP, run on the VM)
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** search runs on the device through the browser; the digest is written to the VM.
+
+
 Web **search** for every lane, executed on the VM itself — no phone, no browser,
 no Minis app in the middle (RULE 16). Ported from the device-side skill
 `exa-search` (OpenMinis/MinisSkills, upstream `exa-search`); the device skill

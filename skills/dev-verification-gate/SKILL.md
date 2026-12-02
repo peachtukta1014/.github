@@ -6,6 +6,15 @@ tags: [2. Dev discipline, vm, KEEP, obra/superpowers]
 
 # Verification Before Completion
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** this skill carries no command of its own; when it does run something, it follows the law above - registered tool through the gate, shell over ws/om-ssh, files on the VM.
+
+
 ## Overview
 
 **Core principle:** Evidence before claims, always.

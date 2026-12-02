@@ -6,6 +6,15 @@ tags: [7. Devices + UI, both, ready, team]
 
 # TTS voice
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** speech runs on the device (`apple-speak`, `edge-say`); a durable audio artifact is copied to the VM.
+
+
 Three voice paths exist. **Pick by cost and feature, not by habit** — the wrong default
 burns paid credit for audio the free tier produces identically.
 

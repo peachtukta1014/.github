@@ -6,6 +6,15 @@ tags: [2. Dev discipline, vm, KEEP+PATCH, obra/superpowers]
 
 # Dispatching Parallel Agents
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** sub agents run app-side; their reports are written to the VM.
+
+
 ## Overview
 
 You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.

@@ -7,6 +7,15 @@ tags: [3. Documents, vm, KEEP+PATCH, ours]
 
 # docs-diagram — real diagram files, rendered offline
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** typst runs on both sides; plantuml only on the VM; keep the output file on the VM.
+
+
 There is **no Chromium** in this setup, so Mermaid cannot be rendered to a file (mmdc / mermaid.ink /
 Kroki are all out). The path that works is **Typst + CeTZ** (vector, offline, embeddable), with Mermaid
 kept as the design-time lingua franca.

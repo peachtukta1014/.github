@@ -6,6 +6,15 @@ tags: [1. Team + system, vm, ours, ours]
 
 # System protocol design
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** protocol documents are written on the VM; validation runs over `ws_exec`.
+
+
 A protocol is not code. It is the answer to five questions that must not be ambiguous:
 
 1. **Who owns each fact?** (authority — exactly one writer per fact)

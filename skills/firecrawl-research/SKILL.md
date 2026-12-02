@@ -7,6 +7,15 @@ tags: [4. Research, both, ours, mcp]
 
 # firecrawl-research — the second research door (MCP, metered)
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** web work runs through the firecrawl MCP on the device; sources and notes are written to the VM.
+
+
 **Why this skill exists (Peach 2026-11-27).** The team already has a Firecrawl MCP
 connected, and it is *metered* — so it must be the deliberate second choice, not the
 default. The free/general path is `research-search`; this skill documents exactly what the

@@ -5,6 +5,15 @@ description: "Probe the VM bridge and, when it is down, run the ONE opener. Use 
 
 # bridge-check
 
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** probe via gate `tools_run {"id":"tools.bin.bridge-check"}` or minis-tools `bridge_check`; the opener is a device tool run through `bin/device_run.py`.
+
+
 Two halves, one skill. **Probe** answers "is the path alive?"; **opener** reopens it. Neither
 writes a pad, a room or a work order — the bridge carries messages, it does not hold state.
 

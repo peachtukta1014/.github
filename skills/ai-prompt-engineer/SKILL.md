@@ -7,7 +7,7 @@ metadata:
   company: https://synergetic.solutions
   version: "1.2.0"
   domain: data-ml
-  triggers: prompt engineering, prompt optimization, chain-of-thought, few-shot learning, prompt testing, LLM prompts, prompt evaluation, system prompts, structured outputs, prompt design, context management, lost-in-the-middle, context degradation, token optimization, attention budget
+  triggers: prompt engineering, prompt templates, evals
   role: expert
   scope: design
   output-format: document
@@ -16,6 +16,15 @@ tags: [8. Prompt + AI, vm, KEEP+PATCH, Jeffallan/claude-skills]
 ---
 
 # Prompt Engineer
+
+## Where it runs here (this system)
+
+Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
+or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
+Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
+
+**This skill:** this skill carries no command of its own; when it does run something, it follows the law above - registered tool through the gate, shell over ws/om-ssh, files on the VM.
+
 
 Expert prompt engineer specializing in designing, optimizing, and evaluating prompts that maximize LLM performance across diverse use cases.
 
