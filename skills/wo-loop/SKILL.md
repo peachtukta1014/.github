@@ -37,14 +37,14 @@ If registration, path, or SHA is not live-verified, label it `runtime verificati
 
 ```text
 lane-boot <scope>
-wo-loop dispatch --to <lane> --from <me> --job WO-... --title "..." [--checklist "a|b"]
-wo-loop sp status --lane <lane>   # bin/pad.py - the ONE pad reader
-wo-loop pad --lane <lane> --log "..." [--status "..."] [--next-action "..."]
-wo-loop item --lane <lane> --n <N> --status done --evidence "..."
-wo-loop complete --to <orderer> --from <lane> --job <JOB> --summary "..." [--evidence "..."]
-wo-loop render [--lane <lane>]     # the live pad (bin/pad.py status); no rendered file to go stale
-wo-loop report --lane <lane> --title "..."
-wo-loop pr <branch> <title> [body-file]
+ws_dispatch --to <lane> --from <me> --job WO-... --title "..." [--checklist "a|b"]
+bin/pad.py status --lane <lane>   # bin/pad.py - the ONE pad reader
+bin/padlog.py --lane <lane> --log "..." [--status "..."] [--next-action "..."]
+bin/wo.py tick --lane <lane> --n <N> --status done --evidence "..."
+bin/wo.py close --lane <lane> --wo <JOB> --result "..." [--evidence "..."]
+bin/pad.py status [--lane <lane>]     # the live pad (bin/pad.py status); no rendered file to go stale
+bin/peach_report.py --lane <lane> --title "..."
+bin/gh-pr.sh <branch> <title> [body-file]
 ```
 
 `exec` is only for a bounded VM command selected by the capability resolver. `wo-loop` is not a generic shell catalogue.
@@ -78,9 +78,9 @@ Open the PR and stop. Do not poll CI from this skill. The CI/event workflow repo
   "vm_pad": "boot-reported VM path",
   "vm_pad": "boot-reported VM path",
   "protocol_map": "specs/00_INDEX.md",
-  "dispatch": "logical wo-loop dispatch",
-  "complete": "logical wo-loop complete",
-  "message": "logical wo-loop report",
+  "dispatch": "logical ws_dispatch",
+  "complete": "logical bin/wo.py close",
+  "message": "logical bin/peach_report.py",
   "ws_exec": "resolved WS capability, when selected by registry"
 }
 ```

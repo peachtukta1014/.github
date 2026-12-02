@@ -55,7 +55,7 @@ Two diverging copies = a bug.
 | run anything on the VM | `ws_exec` |
 | order another channel | `ws_dispatch` |
 | close a job | `ws_complete` |
-| read lane state | `wo-loop board` -> `bin/wo.py status` |
+| read lane state | `bin/wo.py status --lane` -> `bin/wo.py status` |
 | shop / Firestore / mesh | `vm-hq-gate ▶ gate_directory` -> `gate_call(category='chincha')` |
 | repo / PR | `gate_call(category='github')` |
 | VM status / logs / service | `gate_call(category='vm-operations')` |

@@ -30,7 +30,7 @@ The device holds no identity of its own. Each chat session is bound to one lane 
 ## Rules
 
 - Answer as **that lane only**. Work ordered by another lane is accepted and closed
-  by the owning lane, with `wo-loop complete` → HTTP 201 + inbox_id.
+  by the owning lane, with `bin/wo.py close` → HTTP 201 + inbox_id.
 - Never restate protocol rules; point at the VM file (`system/…`).
 - Unknown/ambiguous lane → ask which channel this is; never guess between lanes.
 - The device is an entry gate: no canonical copy, no second diary, keep storage near-empty.
