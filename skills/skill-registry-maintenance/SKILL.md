@@ -159,3 +159,7 @@ Load only metadata during discovery. Load the selected `SKILL.md` body after res
 - **Quarantine entry:** reject it; quarantine content is not runnable.
 - **Registry/body drift:** stop, report both paths and hashes, and repair the authority before execution.
 - **Unknown request:** return a structured no-match result; do not fall back to arbitrary directory scanning.
+
+## Groups quick index
+
+Every tool below belongs to one job group; the generated map is `system/TOOL_NAV.md` (group → tool id → first move). Current groups: `wo` ใบงาน · `bridge` สะพาน/คิว · `gate` ประตู MCP · `registry` ทะเบียน · `cloud` GCP · `github` · `host` วินิจฉัย · `skills` · `docs` · `device` เครื่อง · `ops` ดูแลระบบ · `exec` รันคำสั่ง.

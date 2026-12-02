@@ -93,3 +93,7 @@ Open the PR and stop. Do not poll CI from this skill. The CI/event workflow repo
   "ws_exec": "resolved WS capability, when selected by registry"
 }
 ```
+
+## Groups quick index
+
+Every tool below belongs to one job group; the generated map is `system/TOOL_NAV.md` (group → tool id → first move). Current groups: `wo` ใบงาน · `bridge` สะพาน/คิว · `gate` ประตู MCP · `registry` ทะเบียน · `cloud` GCP · `github` · `host` วินิจฉัย · `skills` · `docs` · `device` เครื่อง · `ops` ดูแลระบบ · `exec` รันคำสั่ง.

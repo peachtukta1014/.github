@@ -122,3 +122,7 @@ Load only when needed:
 - `references/lane-map.md` — ASCII scopes and Thai display labels.
 - `references/transport.md` — capability-to-route policy.
 - `references/evidence.md` — minimal evidence contract and output format.
+
+## Groups quick index
+
+Every tool below belongs to one job group; the generated map is `system/TOOL_NAV.md` (group → tool id → first move). Current groups: `wo` ใบงาน · `bridge` สะพาน/คิว · `gate` ประตู MCP · `registry` ทะเบียน · `cloud` GCP · `github` · `host` วินิจฉัย · `skills` · `docs` · `device` เครื่อง · `ops` ดูแลระบบ · `exec` รันคำสั่ง.
