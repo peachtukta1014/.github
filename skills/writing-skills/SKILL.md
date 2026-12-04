@@ -14,6 +14,10 @@ Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §
 
 **This skill:** author and lint skills on the VM (`bin/skill_lint.py`), then install the ones the team uses onto the device.
 
+**Relationship to `skill-creator`:** this skill is the VM implementation of the Open Minis built-in `skill-creator` (device-only, registered `status=external, dirless=true` in `registry/skills.json`). The two are one body across hosts: the app's copy on the device, this trunk copy for the team.
+
+
+
 
 ## Overview
 
