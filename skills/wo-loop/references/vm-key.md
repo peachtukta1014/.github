@@ -14,51 +14,32 @@ path: $HQ_ROOT/skills/vm-key/SKILL.md
 protocol clients, and skills. No identity, no code, no secrets live here.
 Canonical tool map: `$HQ_ROOT/system/TOOLS.md` (read it at boot).
 
-## 1. One command to work on the VM
+## 1. Doors and commands — cite the crib
 
-```
-minis-tools ▶ ws_exec {"command": "<shell command>"}
-```
-- Runs as `ubuntu` on the VM, speed ~1.3 s (one ssh tunnel 14301->4301, then ws-bridge `/exec`).
-- **Full privilege** (apt, systemctl, package installs, root-owned files):
-  `ws_exec {"command": "...", "root": true}` — audited to `/var/log/ws-exec.log` with `user=root`.
-- Fallback if the tunnel will not open: `om-ssh` directly (large/raw/interactive) or
-  `ws_exec` (small/structured) - `bin/route.py resolve --lane L --class C` names the route.
-  The gate holds no shell (`registry/transports.json` rules).
+The doors and their exact commands live in `system/TOOL_CRIB.md` (read at boot):
+§0 typed operations, §1 transport boundaries, §5 shell. This file does not restate them.
 
-## 2. Where the device pieces live
+- `ws_exec` = small / structured commands over the WS tunnel (~1.3 s).
+- `om-ssh` = large / raw / bulk / interactive / root over tailnet.
+- Resolve the route by job class: `bin/route.py resolve --lane L --class C`
+  (names from `registry/transports.json`, never invented).
+- Full privilege on the VM: `ws_exec {"command": "...", "root": true}`.
 
-| Purpose | Path (on this device) |
-|---|---|
-| Fast shell client | `ws_exec.py` |
-| SSH transport (tailnet) | `om-ssh` |
-| Order work | `ws_dispatch.py` |
-| Close work | `ws_complete.py` |
-| Message only | `sse_dispatch.py` |
-| Chat ping | `bin/peach_report.py` (direct message) |
-| Board | `bin/wo.py status` (computed from pads; no stored board) |
-| One-entry CLI | `wo-loop` |
-| Bridge heal | `$HQ_ROOT/tools/bridge-check/bridge_open_event.sh` |
-| MCP server (device) | `$HQ_ROOT/tools/mcp/minis_tools_mcp.py` |
-| MCP server (VM) | `vm-hq-gate` -> `$HQ_ROOT/mcp/gate/mcp_gate.py` |
-| Chapter skills | `$HQ_ROOT/skills/wo-loop/<scope>/SKILL.md` |
-| Device inventory | `system/CONNECTION_POINTS.md` on the VM (device keymap was retired 2026-11-15) |
+## 2. Where the device pieces live — cite the inventory
+
+Generated account: `system/TOOL_INVENTORY.md` · live registry: `registry/tool_sources.json`
+· transport/endpoint registrations and proof: `system/CONNECTION_POINTS.md`.
+The device keymap table was retired 2026-11-15; this file does not carry a copy.
 
 **Skill rule:** every skill has exactly ONE real copy at
 `$HQ_ROOT/skills/<name>/` and `$HQ_ROOT/skills/<name>` is a symlink to it.
 Two diverging copies = a bug.
 
-## 3. Choose the door
+## 3. Choose the door — cite the crib
 
-| Job | Door |
-|---|---|
-| run anything on the VM | `ws_exec` |
-| order another channel | `ws_dispatch` |
-| close a job | `ws_complete` |
-| read lane state | `bin/wo.py status --lane` -> `bin/wo.py status` |
-| shop / Firestore / mesh | `vm-hq-gate ▶ gate_directory` -> `gate_call(category='chincha')` |
-| repo / PR | `gate_call(category='github')` |
-| VM status / logs / service | `gate_call(category='vm-operations')` |
+Door selection by job class: `TOOL_CRIB.md` §1. Work-order verbs (`dispatch` /
+`complete` / `pad`): `TOOLS.md` §2b. MCP surface by destination:
+`system/TOOL_CATALOGUE.md` (generated).
 
 ## 4. Never on the device
 
