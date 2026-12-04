@@ -69,7 +69,12 @@ Run `bridge-check` only for connection health, recovery, or push-wake. It must n
 
 ## 6. CI
 
-Open the PR and stop. Do not poll CI from this skill. The CI/event workflow reports success or failure.
+GitHub stores code; the VM is the executor (PR flow: `specs/protocol/pr-flow.md`, revised
+2026-12-04). Open the PR from `wo/<lane>/<WO-id>` → `main`, then **prove it green on the VM**
+(run the repo tests/build, record evidence on the pad) and merge — squash/merge, delete the
+branch, pull `main`. This fleet carries at most `pr-status.yml` (notify only, never a gate), so
+there is no GitHub checks run to poll. Where a repo genuinely has checks, the CI/event workflow
+reports their outcome; otherwise the lane closes its own WO after the VM proof.
 
 ## Locator
 
