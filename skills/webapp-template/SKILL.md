@@ -8,7 +8,8 @@ tags: [7. Devices + UI, vm, KEEP, imported]
 
 ## Where it runs here (this system)
 
-Registered tool → gate `tools_run`; shell → `ws_exec`/`om-ssh`; device → iSH; files on the VM. Law: `system/TOOL_CRIB.md` §0.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Purpose
 

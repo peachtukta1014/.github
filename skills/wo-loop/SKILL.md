@@ -7,14 +7,8 @@ description: "Run the work-order loop across HQ VM lanes: boot, dispatch, pad, r
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** the WO door is typed: gate `tools_run {"id":"bin.wo"}`; pad read/write via `bin.pad`/`bin.padlog`.
-
-
-Use one logical work-order entry for lane boot, dispatch, pad, room, report, closeout, and PR preparation. The VM owns execution, pads, rooms, repositories, services, and durable work-order state. The pad is the work state and memory; the room is the log. There is no board (retired 2026-11-27). Open Minis is only the conversational UI/MCP client.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## 1. Boot — start here
 

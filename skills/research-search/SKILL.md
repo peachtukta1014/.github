@@ -8,17 +8,8 @@ tags: [4. Research, vm, KEEP, OpenMinis/MinisSkills, exa]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** search runs on the device through the browser; the digest is written to the VM.
-
-
-Web **search** for every lane, executed on the VM itself — no phone, no browser,
-no Minis app in the middle (RULE 16). Ported from the device-side skill
-`exa-search` (OpenMinis/MinisSkills, upstream `exa-search`); the device skill
-needs the Minis browser/MCP, this one is a plain HTTPS call so the VM can run it.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## When to use
 - You need current information and do not have the URL yet (news, releases, docs, people, companies)
@@ -49,3 +40,8 @@ Check without printing: `[ -n "$EXA_API_KEY" ] && echo set || echo unset`.
 
 ## Requirements
 `python3` (stdlib only) + outbound HTTPS. Runs in `vm` scope only.
+
+## Overlap — one owner per fact
+
+`research-reader` owns **URL -> clean markdown**. This skill owns **search**. If the URL is
+already known, use the reader door; do not restate extraction here.

@@ -8,16 +8,8 @@ tags: [9. Authoring, vm, KEEP, imported]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** author and lint skills on the VM (`bin/skill_lint.py`), then install the ones the team uses onto the device.
-
-**Relationship to `skill-creator`:** this skill is the VM implementation of the Open Minis built-in `skill-creator` (device-only, registered `status=external, dirless=true` in `registry/skills.json`). The two are one body across hosts: the app's copy on the device, this trunk copy for the team.
-
-
-
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Overview
 

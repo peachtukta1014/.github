@@ -8,16 +8,8 @@ tags: [2. Dev discipline, vm, KEEP, imported]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** this skill carries no command of its own; when it does run something, it follows the law above - registered tool through the gate, shell over ws/om-ssh, files on the VM.
-
-
-TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
-
-When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## What a good test is
 

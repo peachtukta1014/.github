@@ -7,14 +7,8 @@ description: "Boost one or more HQ VM lanes through Open Minis. Use for lane boo
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** the boot itself is typed: gate `tools_run {"id":"bin.om-boot"}`; WS/SSH are shell fallbacks only.
-
-
-Use the HQ VM as the execution and durable-state authority. Treat Open Minis as the conversational UI/MCP client and device-side adapters as transport surfaces only.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Workflow
 

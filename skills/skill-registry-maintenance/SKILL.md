@@ -14,14 +14,8 @@ metadata:
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** the registry lives on the VM: `bin/skill-read` through gate `tools_run`; repo checks over `ws_exec` (short) or `om-ssh` (bulk).
-
-
-Maintain skill identity separately from the current filesystem location. Treat the machine-readable registry as the lookup authority and Markdown catalogues as projections for humans.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Core contract
 

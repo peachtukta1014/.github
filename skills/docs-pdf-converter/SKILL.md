@@ -9,16 +9,8 @@ tags: [3. Documents, vm, KEEP, OpenMinis/MinisSkills]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** this skill carries no command of its own; when it does run something, it follows the law above - registered tool through the gate, shell over ws/om-ssh, files on the VM.
-
-
-Convert documents to PDF with proper CJK rendering, half-width digits, and
-emoji support. Uses a typst-based pipeline that compiles markup directly to
-PDF in **~5 s per conversion** for a typical 10-page document.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## When to Use This Skill
 
@@ -186,3 +178,8 @@ Compare against `evals/pdf-format-test.pdf` (generated from the same source).
 - **Parallel SVG prefetch**: unique emoji sequences are collected, then missing SVGs are batch-downloaded concurrently before the replacement pass — first-run (empty cache) ~30 s instead of >180 s serial.
 - **CDN fallback**: each SVG tries GitHub raw → jsDelivr → unpkg (or the single URL in `EMOJI_CDN_BASE`); a 404 or timeout on one mirror transparently retries the next, with a per-request timeout (`EMOJI_SVG_TIMEOUT`, default 15 s) to prevent hung connections from stalling the prefetch batch.
 - **Mode-aware dependency check**: image-merge mode requires only PIL; text/markup mode requires pandoc + typst. Image-only users aren't forced to install the heavy pandoc/typst toolchain.
+
+## Overlap — one owner per fact
+
+`docs-typst-report` owns **professional report authoring** (native/professional reports,
+universe bases, review manifest). This skill owns **converting a file you already have**.

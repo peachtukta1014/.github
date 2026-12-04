@@ -21,4 +21,4 @@ Use it to verify local web apps with Playwright: run the bundle, capture screens
 
 ## Where it runs here
 
-- Registered tool/script -> gate `tools_run` \ shell -> `ws_exec` / `om-ssh` \ device -> iSH. Files live on the VM. Law: `system/TOOL_CRIB.md` §0. **This skill runs on the VM.**
+- How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`). Read it there — it is not restated per skill.

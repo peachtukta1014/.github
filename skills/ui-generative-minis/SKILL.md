@@ -13,21 +13,8 @@ tags: [7. Devices + UI, vm, KEEP, OpenMinis/MinisSkills]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** this skill carries no command of its own; when it does run something, it follows the law above - registered tool through the gate, shell over ws/om-ssh, files on the VM.
-
-
-This is a **Claude Artifact-style generator skill** designed for the current Minis / iSH environment.
-
-The goal is not to modify the chat host itself, but to:
-
-1. Organize user instructions into a structured spec
-2. Render them with Python into a single-file HTML artifact
-3. Save it to `/tmp/`
-4. Let users preview, share, and continue iterating directly
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Automatic Trigger Scenarios
 

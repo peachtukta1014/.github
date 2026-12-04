@@ -9,19 +9,8 @@ tags: [3. Documents, vm, KEEP+PATCH, ours]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** typst runs on both sides; plantuml only on the VM; keep the output file on the VM.
-
-
-There is **no Chromium** in this setup, so Mermaid cannot be rendered to a file (mmdc / mermaid.ink /
-Kroki are all out). The path that works is **Typst + CeTZ** (vector, offline, embeddable), with Mermaid
-kept as the design-time lingua franca.
-
-**Execution host: the VM.** All commands here run on the VM (Tailscale SSH `om-ssh`, or the WS
-tunnel `ws_exec`). The device holds no tooling.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Layout
 ```

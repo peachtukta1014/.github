@@ -8,16 +8,8 @@ tags: [3. Documents, vm, KEEP+PATCH, hub (unverified)]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** typst and pandoc exist on both sides - render small docs in iSH, move big sources to the VM; the rendered file belongs on the VM.
-
-
-For the commands below, replace `<skill-dir>` with the **absolute directory containing this loaded `SKILL.md`**, using its actual read path or the current runtime Skill catalog locator. Keep the quotes, including when the path contains spaces. Use a path accessible on the computer executing the command; do not derive it from the shell working directory or assume an installation root. Bundled documentation links resolve from the file containing the link. For the examples, replace `<report-dir>` and `<markdown-report-dir>` with your chosen absolute output directories on the active computer, and `<source-md>` with the absolute path to the input Markdown file. These are document paths, independent of the Skill installation directory; keep their quotes too.
-
-Use Typst for polished, structured PDF documents that require precise typography or layout control. Do not use this skill as the default presentation channel: route ordinary slide requests to Manus Slides/PPTX, and reserve Typst slide engines for explicit Typst or PDF-slide requirements.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## Prerequisite
 
@@ -202,3 +194,9 @@ Deliver the requested PDF and only the additional artifacts the user or acceptan
 | `references/routing-catalog.json` | Machine registry for 43 packages, 30 Universe templates, and 2 built-in assets. The planner reads it during ordinary routing; read relevant entries directly only for route diagnosis, candidate explanation, or registry maintenance. |
 | `references/typst-patterns.md` | On-demand syntax patterns. Read §1 for fonts/page fill, §§4–4b for tables, §§5–6 for image placement, §6b for columns, §6c for blockquotes, §7 for math/code, §9 for Universe imports, and §10 for watermarks/transparency. |
 | `references/layout-rhythm.md` | R4/T1 defaults, optional R1–R3 report alternatives, relative spacing mechanics, ownership limits, edge cases, local scoping, and dense-page QA. |
+
+## Overlap — one owner per fact
+
+`docs-pdf-converter` owns the **plain conversion pipeline** (markdown / html / text / images ->
+PDF, pandoc + typst, per-platform install). This skill owns **report production** (themes,
+manifests, templates, verification checklist). Convert with that door; author here.

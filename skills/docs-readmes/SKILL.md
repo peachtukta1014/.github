@@ -18,4 +18,9 @@ Guidance for writing clear project READMEs (structure, tone, badges, install ste
 
 ## Where it runs here
 
-- Registered tool/script -> gate `tools_run` \ shell -> `ws_exec` / `om-ssh` \ device -> iSH. Files live on the VM. Law: `system/TOOL_CRIB.md` §0. **This skill runs on the VM.**
+- How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`). Read it there — it is not restated per skill.
+
+## Overlap — one owner per fact
+
+`code-documenter` owns **documentation generation** as a working skill (docstrings, API specs,
+guides). This entry is a public pointer (reference-only) for README craft.

@@ -8,14 +8,8 @@ tags: [4. Research, vm, KEEP, OpenMinis/MinisSkills]
 
 ## Where it runs here (this system)
 
-Registered tool/script → gate (`tools_run`, discover with `tools_find`) · shell → `ws_exec` (small/structured)
-or `om-ssh` (large/raw/bulk/interactive/root) · device-local → iSH · VM → device → `device_queue`/`device_run`.
-Files live on the VM; iSH is a shell, not a store. Law: `system/TOOL_CRIB.md` §0 · gate `channels/channel_law`.
-
-**This skill:** reading happens on the device; extracted notes belong on the VM.
-
-
-This skill helps you extract the clean main content (body text/Markdown) from a webpage URL by using Defuddle or Jina AI's reader API.
+How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0
+(live: gate `channels/channel_law`). Read it there — it is not restated per skill.
 
 ## How it works
 
@@ -48,3 +42,8 @@ To extract the content of a target URL, you will prepend a specific service URL 
 
 - Always enclose the URL in quotes in the `curl` command to prevent shell interpretation of special characters like `&` or `?`.
 - If the target URL is missing `http://` or `https://`, prepend `https://` before appending it to the service URL.
+
+## Overlap — one owner per fact
+
+`research-search` owns **live search**; this skill owns **extracting a known URL**. Ask it for
+discovery, use this door for the page you already have.
