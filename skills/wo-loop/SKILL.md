@@ -42,7 +42,7 @@ If registration, path, or SHA is not live-verified, label it `runtime verificati
 lane-boot <scope>
 ws_dispatch --to <lane> --from <me> --job WO-... --title "..." [--checklist "a|b"]
 bin/pad.py status --lane <lane>   # bin/pad.py - the ONE pad reader
-bin/padlog.py --lane <lane> --log "..." [--status "..."] [--next-action "..."]
+bin/padlog.py --lane <lane> --log "..." [--status "..."] [--next-action "..." --next-source "<proof>"]
 bin/wo.py tick --lane <lane> --n <N> --status done --evidence "..."
 bin/wo.py close --lane <lane> --wo <JOB> --result "..." [--evidence "..."]
 bin/pad.py status [--lane <lane>]     # the live pad (bin/pad.py status); no rendered file to go stale

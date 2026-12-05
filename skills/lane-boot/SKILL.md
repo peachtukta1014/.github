@@ -47,7 +47,7 @@ If the live registration or path is not verified, say `runtime verification pend
 lane-boot <lane>
 bin/wo.py status --lane --scope <lane>     # retired name -> pad-computed status
 ws_exec "<bounded-command>"
-bin/padlog.py --lane <lane> --log "<result>" --status "<status>" --next-action "<next>"
+bin/padlog.py --lane <lane> --log "<result>" --status "<status>" --next-action "<next>" --next-source "<proof>"
 bin/peach_report.py --lane <lane> --title "<title>"          # internal only: writes docs/reports/<lane>/ (the Peach folder was deleted 2026-11-24)
 bin/wo.py close --lane <lane> --result "<what changed>" --evidence "<path, id, sha, or command output>"
 ```
