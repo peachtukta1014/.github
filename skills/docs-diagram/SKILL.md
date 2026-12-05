@@ -68,6 +68,8 @@ docs-diagram/
 - No automatic diagram diff: compare the rendered PNGs by eye.
 
 ## Fallback: rendering on the device (measured 2026-11-28)
+> **Fallback only** — the render above is the canonical path (on the VM); the device is used only when the VM is unreachable. The PNG/PDF it drops in `/var/minis/attachments/` is a chat artifact, **not** the record: when the VM is back, the canonical diagram/report lives there (`docs/` or the lane file), not in the device attachment. (Peach 2026-12-05)
+
 
 The device is not empty - it has `typst 0.12.0`, `pdftoppm`, `rsvg-convert`, `ffmpeg`, PIL 11 and Thai
 fonts (`Noto Sans Thai`, `Noto Sans Thai Looped`, `Sarabun`). It has **no JVM and no plantuml**, so
