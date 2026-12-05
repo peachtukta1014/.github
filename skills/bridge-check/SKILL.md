@@ -1,1 +1,101 @@
-LS0tCm5hbWU6IGJyaWRnZS1jaGVjawpkZXNjcmlwdGlvbjogIlByb2JlIHRoZSBWTSBicmlkZ2UgYW5kLCB3aGVuIGl0IGlzIGRvd24sIHJ1biB0aGUgT05FIG9wZW5lci4gVXNlIHdoZW4gdGhlIGFwcCB3YXMgc3VzcGVuZGVkLCBhIHR1bm5lbCBkaWVkLCBxdWV1ZWQgZXZlbnRzIHN0b3BwZWQgZmxvd2luZywgb3IgUGVhY2ggc2F5cyDguYDguIrguYfguITguKrguLDguJ7guLLguJkgLyDguJXguYjguK3guKrguLDguJ7guLLguJkgLyDguYDguIrguLfguYjguK3guKHguKrguLDguJ7guLLguJkuIgotLS0KCiMgYnJpZGdlLWNoZWNrCgojIyBXaGVyZSBpdCBydW5zIOKAlCBkaXJlY3RseSBvbiBpU0gsIG5vIGdhdGUgaG9wLCBub3QgcHVsbGVkIHRvIHRoZSBWTQoKRXZlcnkgc2NyaXB0IGluIHRoaXMgc2tpbGwg4oCUICoqYm90aCB0aGUgcHJvYmUgYW5kIHRoZSBvcGVuZXIg4oCUIHJ1bnMgb24gdGhlIGRldmljZSAoaU9TIGlTSCkgYXMgb25lCnVuaXQqKi4gQ2FsbCBpdCBzdHJhaWdodCB0aHJvdWdoIGBzaGVsbF9leGVjdXRlYCBvbiBpU0ggaXRzZWxmLiBEbyBub3QgZ28gdG8gdGhlIGdhdGUgKGB0b29sc19ydW5gKQphbmQgZG8gbm90IHB1bGwgaXQgdG8gcnVuIG9uIHRoZSBWTS4gSW4gdGhlIHJlZ2lzdHJ5IChgcmVnaXN0cnkvZGV2aWNlX3Rvb2xzLmpzb25gKSB0aGlzIHNjcmlwdCBpcwpgaG9zdDogaXNoYC4KCi0gQ29kZSB0aGF0IGFjdHVhbGx5IHJ1bnM6IGAvdmFyL21pbmlzL3NoYXJlZC90b29scy9iaW4vYnJpZGdlX29wZW5fZXZlbnQuc2hgICh3cmFwcGVyKSDihpIgYGJyaWRnZV9vcGVuX2V2ZW50LnB5YAotIFJ1bnMgb24gKip5b3VyIGRldmljZSoqLCBzdHJhaWdodCB0aHJvdWdoIHRoZSBpU0ggc2hlbGwgKHdoYXQgYHNoZWxsX2V4ZWN1dGVgIHVzZXMpLiBObyBnYXRlIGhvcCwgbm8gVk0gcHVsbC4KLSBJdCBvbmx5IHJlYWNoZXMgdGhlIFZNIGZvciB0aGUgdHdvIHRoaW5ncyBhIHBob25lIGNhbm5vdCBkbyBieSBpdHNlbGY6IHJlc3RhcnRpbmcgYSBzZXJ2aWNlIChgaHEtY29yZWAgLyBgd3MtYnJpZGdlYCkKICBhbmQgd3JpdGluZyBGaXJlc3RvcmUg4oCUIGFuZCB0aGUgc2NyaXB0IGRvZXMgdGhhdCBpdHNlbGYgaW50ZXJuYWxseSAodmlhIHdzX2V4ZWMgLyBvbS1zc2gpLCBub3QgYnkgdXMgb3JkZXJpbmcgaXQgdGhyb3VnaCB0aGUgZ2F0ZS4KCk5vIGRhZW1vbiwgbm8gbG9vcCwgb25lIHNob3QuIFR3byBoYWx2ZXMgaW4gb25lIHNraWxsOiAqKnByb2JlKiogYW5zd2VycyAiaXMgdGhlIHBhdGggYWxpdmU/IjsgdGhlCioqb3BlbmVyKiogcmVvcGVucyBpdCBhbmQgKipkcmFpbnMgd2hhdCB3YXMgcGlsaW5nIHVwIHdoaWxlIGl0IHdhcyBjbG9zZWQqKi4gQm90aCBsaXZlIGluIG9uZSBzY3JpcHQgb24gdGhlCnNhbWUgZGV2aWNlLiBOZWl0aGVyIHdyaXRlcyBhIHBhZCwgYSByb29tIG9yIGEgd29yayBvcmRlciDigJQgdGhlIGJyaWRnZSBjYXJyaWVzIG1lc3NhZ2VzLCBpdCBkb2VzIG5vdCBob2xkIHN0YXRlLgoKIyMgSG93IHRvIHJ1biBpdCAodGhlIE9ORSB3YXksIG5vIG90aGVyKQoKYGBgYmFzaApiYXNoIC92YXIvbWluaXMvc2hhcmVkL3Rvb2xzL2Jpbi9icmlkZ2Vfb3Blbl9ldmVudC5zaApgYGAKClJ1biBpdCB0aHJvdWdoIGBzaGVsbF9leGVjdXRlYCBkaXJlY3RseSBvbiBpU0guIFJ1biBpdCAqKm9uY2UqKiwgdGhlbiByZXBvcnQgdGhlIHNpbmdsZS1saW5lIHZlcmRpY3QgdmVyYmF0aW0uCgpXaGF0IHRoZSBzY3JpcHQgZG9lcywgaW4gb3JkZXIgKG9uY2UpOgoKMS4gc3RhcnRzIHRoZSBkZXZpY2UgZXhlYyB3b3JrZXIgKHRoZSBvbmx5IFZNIOKGkiBkZXZpY2UgcGF0aCksIGlkZW1wb3RlbnQ7CjIuIHByb2JlcyBgaHEtY29yZWAgaGVhbHRoIG92ZXIgdGhlIHdzIHR1bm5lbDsgcmVzdGFydHMgaXQgb3ZlciBTU0ggKipvbmx5IGlmIGRlYWQqKjsKMy4gcHJvYmVzIHRoZSBgd3MtYnJpZGdlYCBsaXN0ZW5lciBvbiA0MzAxOyByZXN0YXJ0cyBpdCBvdmVyIFNTSCAqKm9ubHkgaWYgZGVhZCoqOwo0LiAqKmRyYWlucyBlYWNoIGxhbmUncyBpbmJveCBhbmQgcHVzaGVzIGl0IGludG8gdGhhdCBsYW5lJ3MgY2hhdCoqIChgd2FrZXIucHkgLS1vbmNlIC0tYXBwbHlgKSDigJQKICAgdGhlIGRlbGl2ZXJ5IHN0ZXAgdGhhdCB1c2VkIHRvIGJlIG1pc3NpbmcsIHRoZSByZWFzb24gYSBkaXNwYXRjaCBjb3VsZCBzaXQgcXVldWVkIGZvciBob3VyczsKNS4gbWFya3MgdGhvc2Ugcm93cyBgZGVsaXZlcmVkYCBpbiBgbWVzaF9tZXNzYWdlc2AgKGBiaW4vbWVzaF9tYXJrLnB5YCkgc28gc3RhdHMgbWF0Y2ggcmVhbGl0eTsKNi4gcHVibGlzaGVzIHRoZSBvbi1kZW1hbmQgaGVhcnRiZWF0IChgYmluL21lc2hfd2F0Y2gucHkgLS1iZWF0LW9ubHlgKTsKNy4gcHJpbnRzIGV4YWN0bHkgb25lIHZlcmRpY3QuCgojIyBBZnRlciB0aGUgb3BlbmVyOiB0aGUgd29rZW4gbGFuZSBib290cyBGSVJTVAoKVGhlIHdha2UgbWVzc2FnZSBiZWdpbnMgd2l0aCBgW0JPT1QgRklSU1RdYC4gQSBsYW5lIHRoYXQgd2FrZXMgbXVzdCBsb2FkIGl0cyBpZGVudGl0eSB0aHJvdWdoIHRoZQpkb29yIChgYWdlbnRfYm9vdCA8bGFuZT5gIC8gYGJpbi9vbS1ib290IDxsYW5lPmApICoqYmVmb3JlIGl0cyBmaXJzdCBhY3Rpb24qKiDigJQgYSB3YWtlIGlzIG5vdApwZXJtaXNzaW9uIHRvIHNraXAgdGhlIGJvb3QuCgojIyBXaGVuIHRvIHJ1bgoKUnVuICoqb25jZSoqIHdoZW4gYW55IG9mIHRoZXNlIGlzIHRydWU6CgotIHRoZSBhcHAgd2FzIGJhY2tncm91bmRlZCBvciBraWxsZWQgYW5kIHRoZSBjaGF0IHdlbnQgcXVpZXQ7Ci0gYSB3YWtlIGFsZXJ0IGFycml2ZWQgaW4gdGhlIGluYm94OwotIHRoZSBXUyB0dW5uZWwgb3IgdGhlIFNTRSBwYXRoIHN0b3BwZWQgZGVsaXZlcmluZyBldmVudHM7Ci0gUGVhY2ggYXNrcyB0byBjaGVjayAvIHJlb3BlbiB0aGUgYnJpZGdlLgoKRG8gbm90IHJ1biBpdCBvbiBhIHRpbWVyLCBhbmQgZG8gbm90IHJ1biBpdCB0d2ljZSB0byBiZSBzdXJlLgoKIyMgVGhlIGZvdXIgc3RlcHMKCjEuICoqUnVuLioqIENhbGwgYGJhc2ggL3Zhci9taW5pcy9zaGFyZWQvdG9vbHMvYmluL2JyaWRnZV9vcGVuX2V2ZW50LnNoYCBkaXJlY3RseSBvbiBpU0gKICAgKHRocm91Z2ggYHNoZWxsX2V4ZWN1dGVgKS4gUnVuIGl0IG9uY2UuCjIuICoqUmVhZCB0aGUgdmVyZGljdC4qKiBOb3RlIHRoZSB2ZXJkaWN0IHBsdXMgdGhlIGBkZWxpdmVyZWQ9YCAvIGBzdGlsbCBxdWV1ZWQ6YCB0YWlsIGl0IHByaW50ZWQuCiAgIC0gZGF0YSBpc3N1ZXMgKGBsYW5lcy5taXNzaW5nX3BhZGAgZXRjLikgPSBhIGRhdGEgcHJvYmxlbSwgbm90IGEgYnJpZGdlIHByb2JsZW07IHJlcG9ydCBpdCwgZG8gbm90IGZpeCBpdCBoZXJlLgogICAtIGFueSBzZXJ2aWNlIG5vdCBgYWN0aXZlYCDihpIgbmFtZSB0aGUgc2VydmljZTsgdGhlIG9wZW5lciByZXN0YXJ0cyBvbmx5IGBocS1jb3JlYCBhbmQgYHdzLWJyaWRnZWAuCjMuICoqUmVwb3J0LioqIE9uZSBsaW5lIHdpdGggdGhlIHZlcmRpY3QgdmVyYmF0aW0gcGx1cyB0aGUgZGVsaXZlcmVkL3F1ZXVlZCB0YWlsLgo0LiBJZiB0aGUgcmVzdWx0IGlzIGBIRUFMRURgIG9yIGBGQUlMRURgIOKGkiB0aGUgZHJhaW5lZCB3b3JrIHdha2VzIHRoYXQgbGFuZTsgZm9sbG93IHRoZSBib290LWZpcnN0IHJ1bGUuCgojIyBSZWFkaW5nIHRoZSBkaXNwYXRjaCByZXN1bHQgaG9uZXN0bHkKCmB3c19kaXNwYXRjaGAgc3RlcCBgWzMvNl0gV1Mgd2FrZTpgIGlzIGRlbGl2ZXJ5IHByb29mIG9ubHkgd2hlbiBpdCBpcyAqKm5vbi1lbXB0eSoqLiBBbiBlbXB0eQpge31gIG1lYW5zICJxdWV1ZWQsIG5vdCBkZWxpdmVyZWQiICh0aGUgY2hhdCB3YXMgYXNsZWVwKSDigJQgdGhlIEpTT04gbm93IHNheXMKYCJkZWxpdmVyeSI6ICJxdWV1ZWQtbm90LWRlbGl2ZXJlZCJgIGluIHRoYXQgY2FzZS4gRG8gbm90IHJlYWQgSFRUUCAyMDEgZnJvbSB0aGUgU1NFIHN0ZXAgYXMKInRoZSBsYW5lIGhhcyBpdCI6IHRoZSBTU0UgbGFuZHMgb24gdGhlIFZNIGRvb3IsIHRoZSBkZXZpY2Ugc3RpbGwgaGFzIHRvIGRyYWluLgoKIyMgVmVyZGljdHMgeW91IG1heSByZXBvcnQKCi0gYGJyaWRnZSBoZWFsdGh5OyBubyBhY3Rpb25gIOKAlCBwcm9iZSBncmVlbiwgcXVldWUgZW1wdHksIG5vdGhpbmcgd2FzIGRvbmUuCi0gYEhFQUxFRDogPHdoYXQgdGhlIG9wZW5lciBzYWlkPmAg4oCUIHRoZSBvcGVuZXIgcmFuIGFuZCB0aGUgcGF0aCBpcyB1cCAoaXQgYWxzbyBsaXN0cyBgZGVsaXZlcmVkPWApLgotIGBGQUlMRUQ6IDxleGFjdCBvcGVuZXIgbGluZT5gIOKAlCB0aGUgb3BlbmVyIHJhbiBhbmQgZGlkIG5vdCBoZWFsIGl0LiBEbyBub3QgcmV0cnkgaW4gdGhlIHNhbWUgdHVybi4KLSBgVU5LTk9XTjogcHJvYmUgdW5hdmFpbGFibGVgIOKAlCB0aGUgcHJvYmUgaXRzZWxmIGNvdWxkIG5vdCBydW4gKFZNIHVucmVhY2hhYmxlKS4gU3RvcCBhbmQgc2F5IHNvLgoKIyMgTmV2ZXIKCi0gTmV2ZXIgcmV0cnkgaW4gYSBsb29wIG9yIHN0YXJ0IGEga2VlcC1hbGl2ZSBkYWVtb246IHRoZSBvcGVuZXIgaXMgb25lIHNob3QgYnkgZGVzaWduLgotIE5ldmVyIGNsYWltIGhlYWx0aHkgd2l0aG91dCBmcmVzaCBwcm9iZSBvdXRwdXQgZnJvbSB0aGlzIHR1cm4uCi0gTmV2ZXIgd3JpdGUgYSBwYWQsIGEgcm9vbSBlbnRyeSBvciBhIHdvcmsgb3JkZXIgYXMgcGFydCBvZiBhIGJyaWRnZSBjaGVjay4KLSBOZXZlciBpbnZlbnQgYSBob3N0LCBVUkwsIHRva2VuIG9yIGRldmljZSBwYXRoIOKAlCB0aGUgcmVnaXN0cnkgaXMgdGhlIG9ubHkgcGxhY2UgdGhvc2UgbGl2ZQogIChgcmVnaXN0cnkvdHJhbnNwb3J0cy5qc29uYCwgYHJlZ2lzdHJ5L2RldmljZV90b29scy5qc29uYCkuCi0gKipOZXZlciBydW4gaXQgdGhyb3VnaCB0aGUgZ2F0ZSBgdG9vbHNfcnVuYCBvciBwdWxsIGl0IG9udG8gdGhlIFZNKiog4oCUIHRoaXMgc2NyaXB0IGlzIGEgZGV2aWNlL2lTSCBzY3JpcHQ7IGlTSCBpcyBlbm91Z2guCgojIyBXaGF0IHRvIGxlYXZlIGJlaGluZAoKTm90aGluZyBkdXJhYmxlOiBhIHdha2UgaXMgYW4gb3BlcmF0aW9uLCBub3QgYSBmYWN0LiBJZiB0aGUgcGF0aCBrZXB0IGR5aW5nLCB0aGF0IGlzIGEgbGVzc29uIGZvcgp0aGUgcm9vbSAoYGJpbi9yb29tIHBvc3QgdGVhbSAtLWZyb20gPGxhbmU+IC0ta2luZCBub3RlICLigKYiYCkg4oCUIG5vdCBhIHBhZCBlbnRyeSBhbmQgbm90IGEgbmV3IGZpbGUuCgptaW5pc191cmw6IG1pbmlzOi8vc2tpbGxzL2JyaWRnZS1jaGVjay9TS0lMTC5tZA==
+---
+name: bridge-check
+description: "Probe the VM bridge and, when it is down, run the ONE opener. Use when the app was suspended, a tunnel died, queued events stopped flowing, or Peach says เช็คสะพาน / ต่อสะพาน / เชื่อมสะพาน."
+---
+
+# bridge-check
+
+## Where it runs — directly on iSH, no gate hop, not pulled to the VM
+
+Every script in this skill — **both the probe and the opener — runs on the device (iOS iSH) as one
+unit**. Call it straight through `shell_execute` on iSH itself. Do not go to the gate (`tools_run`)
+and do not pull it to run on the VM. In the registry (`registry/device_tools.json`) this script is
+`host: ish`.
+
+- Code that actually runs: `/var/minis/shared/tools/bin/bridge_open_event.sh` (wrapper) → `bridge_open_event.py`
+- Runs on **your device**, straight through the iSH shell (what `shell_execute` uses). No gate hop, no VM pull.
+- It only reaches the VM for the two things a phone cannot do by itself: restarting a service (`hq-core` / `ws-bridge`)
+  and writing Firestore — and the script does that itself internally (via ws_exec / om-ssh), not by us ordering it through the gate.
+
+No daemon, no loop, one shot. Two halves in one skill: **probe** answers "is the path alive?"; the
+**opener** reopens it and **drains what was piling up while it was closed**. Both live in one script on the
+same device. Neither writes a pad, a room or a work order — the bridge carries messages, it does not hold state.
+
+## How to run it (the ONE way, no other)
+
+```bash
+bash /var/minis/shared/tools/bin/bridge_open_event.sh
+```
+
+Run it through `shell_execute` directly on iSH. Run it **once**, then report the single-line verdict verbatim.
+
+## What the script does, in order (once)
+
+1. starts the device exec worker (the only VM → device path), idempotent;
+2. probes `hq-core` health over the ws tunnel; restarts it over SSH **only if dead**;
+3. probes the `ws-bridge` listener on 4301; restarts it over SSH **only if dead**;
+4. **drains each lane's inbox and pushes it into that lane's chat** (`waker.py --once --apply`) —
+   since 2026-12-05 deliveries are **event-driven**: the doors (`sse_dispatch` etc.) put a devq wake
+   job on 2xx, the device worker BRPOPs it and `waker` pushes into the chat right away. The opener's
+   drain stays as the safety net that catches anything that piled up while the bridge was closed;
+5. marks those rows `delivered` in `mesh_messages` (`bin/mesh_mark.py`) so stats match reality;
+6. publishes the on-demand heartbeat (`bin/mesh_watch.py --beat-only`) — **verdict must never say
+   healthy with a stale heartbeat** (this used to fail silently via `$VM_REPO`, now uses the fixed path);
+7. prints exactly one verdict — **every branch always carries `queued=` and `heartbeat=`**.
+
+## After the opener: the woken lane boots FIRST
+
+The wake message begins with `[BOOT FIRST]`. A lane that wakes must load its identity through the
+door (`agent_boot <lane>` / `bin/om-boot <lane>`) **before its first action** — a wake is not
+permission to skip the boot.
+
+## When to run
+
+Run **once** when any of these is true:
+
+- the app was backgrounded or killed and the chat went quiet;
+- a wake alert arrived in the inbox;
+- the WS tunnel or the SSE path stopped delivering events;
+- Peach asks to check / reopen the bridge.
+
+Do not run it on a timer, and do not run it twice to be sure.
+
+## The four steps
+
+1. **Run.** Call `bash /var/minis/shared/tools/bin/bridge_open_event.sh` directly on iSH
+   (through `shell_execute`). Run it once.
+2. **Read the verdict.** Note the verdict plus the `queued=` / `heartbeat=` tail it printed
+   (and `delivered=` / `still queued:` when there was anything to drain).
+   - data issues (`lanes.missing_pad` etc.) = a data problem, not a bridge problem; report it, do not fix it here.
+   - any service not `active` → name the service; the opener restarts only `hq-core` and `ws-bridge`.
+3. **Report.** One line with the verdict verbatim plus the queued/heartbeat tail.
+4. If the result is `HEALED` or `FAILED` → the drained work wakes that lane; follow the boot-first rule.
+
+## Reading the dispatch result honestly
+
+`ws_dispatch` step `[3/6] WS wake:` is delivery proof only when it is **non-empty**. An empty
+`{}` means "queued, not delivered" (the chat was asleep) — the JSON now says
+`"delivery": "queued-not-delivered"` in that case. Do not read HTTP 201 from the SSE step as
+"the lane has it": the SSE lands on the VM door, the device still has to drain (event-driven
+ticker normally does this in seconds).
+
+## Verdicts you may report
+
+- `bridge healthy; no action (queued=N · heartbeat=published)` — probe green, queue empty, nothing was done.
+- `HEALED: <what the opener said>` — the opener ran and the path is up (it also lists `delivered=`).
+- `FAILED: <exact opener line>` — the opener ran and did not heal it. Do not retry in the same turn.
+- `UNKNOWN: probe unavailable` — the probe itself could not run (VM unreachable). Stop and say so.
+
+## Never
+
+- Never retry in a loop or start a keep-alive daemon: the opener is one shot by design.
+- Never claim healthy without fresh probe output from this turn.
+- Never write a pad, a room entry or a work order as part of a bridge check.
+- Never invent a host, URL, token or device path — the registry is the only place those live
+  (`registry/transports.json`, `registry/device_tools.json`).
+- **Never run it through the gate `tools_run` or pull it onto the VM** — this script is a device/iSH script; iSH is enough.
+
+## What to leave behind
+
+Nothing durable: a wake is an operation, not a fact. If the path kept dying, that is a lesson for
+the room (`bin/room post team --from <lane> --kind note "…"`) — not a pad entry and not a new file.
