@@ -56,8 +56,8 @@ bin/gh-pr.sh <branch> <title> [body-file]
 
 | I want to | tool | what it actually does |
 |---|---|---|
-| send an order to ANOTHER lane | `ws_dispatch --to <lane> --from <me> --job WO-... --title "..."` | opens the WO on the RECEIVER's pad, SSE-notifies its inbox, best-effort WS wake |
-| close a job another lane sent ME | `ws_complete --to <lane> --job WO-... --summary "..."` | closes through `bin/wo.py close`, archives the report, notifies the orderer |
+| send an order to ANOTHER lane | `ws_dispatch --to <lane> --from <me> --job WO-... --title "..."` | opens the WO on the RECEIVER's pad, SSE-notifies its inbox, WS wake, then auto-drains that lane's inbox into its chat |
+| close a job another lane sent ME | `ws_complete --to <lane> --job WO-... --summary "..."` | closes through `bin/wo.py close`, archives the report, notifies the orderer, then auto-drains the RESULT into the orderer's chat |
 | open/tick/close/status on MY OWN work | `bin/wo.py` (`open`/`tick`/`close`/`status`) | the VM state owner for a lane's own pad |
 | wake lanes whose inbox holds a queued order | `python3 /var/minis/shared/tools/bin/waker.py --once --apply` | drains `n3:in:<lane>` and posts into that lane's chat via `session_bind.json` |
 | send a raw Minis -> VM event | `sse_dispatch` | internal path of `ws_dispatch`; an agent does not call it directly |
@@ -65,7 +65,7 @@ bin/gh-pr.sh <branch> <title> [body-file]
 Rules that stop the guessing:
 
 - `ws_dispatch` writing a pad is **not** `bin/wo.py open`: the former targets the receiver, the latter targets yourself.
-- An empty `WS wake: {}` is **not** delivery — it means queued. Either the receiver drains it (`waker.py --once --apply`) or the order sits invisible.
+- An empty `WS wake: {}` is **not** delivery — it means queued. `ws_dispatch` and `ws_complete` now call `waker.py` for the target lane themselves; if that step fails, run `waker.py --once --apply` by hand.
 - Dispatch is not done until the receiver has the order in its chat and its pad shows the WO.
 - Resolve before acting: `bin/intent_resolve.py "<the words>"` (intents `wo.dispatch` / `wo.complete` / `wo.boot`) or `bin/find.py <words>`.
 
