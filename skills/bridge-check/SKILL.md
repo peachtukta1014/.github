@@ -73,7 +73,7 @@ Do not run it on a timer, and do not run it twice to be sure.
 
 ## Reading the dispatch result honestly
 
-`ws_dispatch` step `[3/6] WS wake:` is delivery proof only when it is **non-empty**. An empty
+`sse_dispatch` step `[3/6] WS wake:` is delivery proof only when it is **non-empty**. An empty
 `{}` means "queued, not delivered" (the chat was asleep) — the JSON now says
 `"delivery": "queued-not-delivered"` in that case. Do not read HTTP 201 from the SSE step as
 "the lane has it": the SSE lands on the VM door, the device still has to drain (event-driven

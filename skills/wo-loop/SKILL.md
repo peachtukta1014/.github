@@ -36,11 +36,52 @@ Resolve the operation through `registry/transports.json` and the registered MCP 
 
 If registration, path, or SHA is not live-verified, label it `runtime verification pending` and keep the command logical.
 
+## 2.5 The device tool set (iSH) — call these, not raw VM commands
+
+Every pad/WO operation exists once, as a VM script (`bin/wo.py`, `bin/pad.py`,
+`bin/pad_item.py`, `bin/padlog.py`, `bin/room`). The device carries a thin tool over WS;
+the data always travels to the VM script through MCP. Do not fork a script onto the phone.
+
+| device tool (minis-tools MCP) | one VM implementation | what it does |
+|---|---|---|
+| `wo_open` | `bin/wo.py open` | open a WO on a lane pad + fan-out SSE |
+| `wo_close` | `bin/wo.py close` | close with evidence + fan-out |
+| `wo_tick` | `bin/wo.py tick` | tick checklist items on the active WO |
+| `wo_status` | `bin/wo.py status` | read WO state computed from pads |
+| `pad_status` | `bin/pad.py status` | read one lane pad |
+| `pad_item` | `bin/pad_item.py` | close/patch one checklist item |
+| `pad_log` | `bin/padlog.py` | append log / status / next action |
+| `room_post` | `bin/room post` | post a room message (its fan-out wakes lanes) |
+
+Same scripts are exposed typed through `vm-hq-gate` → `tools_run` (ids `bin.wo`,
+`bin.pad`, `bin.pad_item`, `bin.padlog`). Pad files themselves never leave the VM:
+`lanes/<lane>/scratchpad.json` is the state, the device tool is only the hand.
+
+## 2.6 Asking and discussing with the team — always over SSE
+
+A question is a message, not a shell call. Talk to the team through the same one wire the
+work uses, so the answer lands in a lane chat and is recorded.
+
+| I want to | call | lands where |
+|---|---|---|
+| ask ONE lane a spec question | `room_post` with `to=<lane>`, `kind=ask` | that lane's room + inbox → its chat |
+| answer a lane | `room_post` with `to=<lane>`, `kind=note` | same, back to the asker |
+| tell the whole team | `room_post` with `to=all` | team room + every lane's inbox |
+| send a typed envelope directly | `sse_dispatch` (device tool) | the target lane inbox only |
+
+Rules:
+
+- Ask with a job id when the question belongs to a WO (`WO-...`), so the answer can be attached to it.
+- Do not wait in a loop: post the ask, then continue your own work. The reply arrives as a lane
+  delivery (`[waker] ... from <lane>`) and the same text is in the room for the record.
+- A question never opens or closes work by itself. If the answer changes scope, update the WO.
+- Everything that must last is on the VM: the room file is the record, the pad is the state.
+
 ## 3. VM-side logical commands
 
 ```text
 lane-boot <scope>
-ws_dispatch --to <lane> --from <me> --job WO-... --title "..." [--checklist "a|b"]
+sse_dispatch --to <lane> --from <me> --job WO-... --title "..." [--checklist "a|b"]
 bin/pad.py status --lane <lane>   # bin/pad.py - the ONE pad reader
 bin/padlog.py --lane <lane> --log "..." [--status "..."] [--next-action "..." --next-source "<proof>"]
 bin/wo.py tick --lane <lane> --n <N> --status done --evidence "..."
@@ -56,16 +97,16 @@ bin/gh-pr.sh <branch> <title> [body-file]
 
 | I want to | tool | what it actually does |
 |---|---|---|
-| send an order to ANOTHER lane | `ws_dispatch --to <lane> --from <me> --job WO-... --title "..."` | opens the WO on the RECEIVER's pad, SSE-notifies its inbox, WS wake, then auto-drains that lane's inbox into its chat |
-| close a job another lane sent ME | `ws_complete --to <lane> --job WO-... --summary "..."` | closes through `bin/wo.py close`, archives the report, notifies the orderer, then auto-drains the RESULT into the orderer's chat |
+| send an order to ANOTHER lane | `sse_dispatch --to <lane> --from <me> --job WO-... --title "..."` | opens the WO on the RECEIVER's pad, SSE-notifies its inbox, WS wake, then auto-drains that lane's inbox into its chat |
+| close a job another lane sent ME | `sse_dispatch --to <lane> --job WO-... --summary "..."` | closes through `bin/wo.py close`, archives the report, notifies the orderer, then auto-drains the RESULT into the orderer's chat |
 | open/tick/close/status on MY OWN work | `bin/wo.py` (`open`/`tick`/`close`/`status`) | the VM state owner for a lane's own pad |
 | wake lanes whose inbox holds a queued order | `python3 /var/minis/shared/tools/bin/waker.py --once --apply` | drains `n3:in:<lane>` and posts into that lane's chat via `session_bind.json` |
-| send a raw Minis -> VM event | `sse_dispatch` | internal path of `ws_dispatch`; an agent does not call it directly |
+| send a raw Minis -> VM event | `sse_dispatch` | internal path of `sse_dispatch`; an agent does not call it directly |
 
 Rules that stop the guessing:
 
-- `ws_dispatch` writing a pad is **not** `bin/wo.py open`: the former targets the receiver, the latter targets yourself.
-- An empty `WS wake: {}` is **not** delivery — it means queued. `ws_dispatch` and `ws_complete` now call `waker.py` for the target lane themselves; if that step fails, run `waker.py --once --apply` by hand.
+- `sse_dispatch` writing a pad is **not** `bin/wo.py open`: the former targets the receiver, the latter targets yourself.
+- An empty `WS wake: {}` is **not** delivery — it means queued. `sse_dispatch` and `sse_dispatch` now call `waker.py` for the target lane themselves; if that step fails, run `waker.py --once --apply` by hand.
 - Dispatch is not done until the receiver has the order in its chat and its pad shows the WO.
 - Resolve before acting: `bin/intent_resolve.py "<the words>"` (intents `wo.dispatch` / `wo.complete` / `wo.boot`) or `bin/find.py <words>`.
 
@@ -103,7 +144,7 @@ reports their outcome; otherwise the lane closes its own WO after the VM proof.
   "vm_pad": "boot-reported VM path",
   "vm_pad": "boot-reported VM path",
   "protocol_map": "specs/00_INDEX.md",
-  "dispatch": "logical ws_dispatch",
+  "dispatch": "logical sse_dispatch",
   "complete": "logical bin/wo.py close",
   "message": "logical bin/peach_report.py",
   "ws_exec": "resolved WS capability, when selected by registry"
