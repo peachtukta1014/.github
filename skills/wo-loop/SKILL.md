@@ -72,6 +72,7 @@ work uses, so the answer lands in a lane chat and is recorded.
 Rules:
 
 - Ask with a job id when the question belongs to a WO (`WO-...`), so the answer can be attached to it.
+- Every drained envelope is archived first: `lanes/_mesh/inbox-archive/<lane>.jsonl` keeps the raw body (with `mesh_id`), so a question or an answer is always recoverable after the chat has moved on.
 - Do not wait in a loop: post the ask, then continue your own work. The reply arrives as a lane
   delivery (`[waker] ... from <lane>`) and the same text is in the room for the record.
 - A question never opens or closes work by itself. If the answer changes scope, update the WO.
