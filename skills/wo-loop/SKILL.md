@@ -111,6 +111,21 @@ Rules that stop the guessing:
 - Dispatch is not done until the receiver has the order in its chat and its pad shows the WO.
 - Resolve before acting: `bin/intent_resolve.py "<the words>"` (intents `wo.dispatch` / `wo.complete` / `wo.boot`) or `bin/find.py <words>`.
 
+## 3.6 Every order is answered — ACK when you start, RESULT when you close
+
+An order is not delivered until the ordering lane hears back. Both replies go to the lane
+that ordered the work (`open_orders[i].from`), never to a fixed hub.
+
+| moment | what happens | where it comes from |
+|---|---|---|
+| the order is opened | the wake text names the ordering lane and asks for the reply | `bin/wo.py open` fan-out |
+| the receiver starts | the first pad write that says `working` posts one `ack` line to the ordering lane and stamps `acked_at` (a failed post retries next time) | `bin/padlog.py --status working` |
+| the work is closed | a `RESULT` envelope goes back to the ordering lane with the result and evidence | `bin/wo.py close` |
+
+- The ordering lane is `--from` on `open`: when Peach ordered it, the ack/result go to the team room (`to=all`), because Peach has no lane inbox.
+- Never chase a lane for an ack in chat: if `acked_at` is empty, the lane has not started, and that is a fact worth reporting, not a message to resend.
+- A test order must use a scratch pad or the lane's own pad — never a real lane's queue.
+
 ## 4. Bridge boundary
 
 Run `bridge-check` only for connection health, recovery, or push-wake. It must never create, own, or close work-order state. A failed bridge opener is reported exactly once; do not loop-retry.
