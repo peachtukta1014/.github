@@ -4,6 +4,11 @@ description: "Git discipline: atomic commits, branching, conflict resolution, op
 tags: [2. Dev discipline, vm, KEEP+PATCH, hub (unverified)]
 ---
 
+## Boundary
+
+Owns branching, commit-workflow discipline and versioning policy. The message syntax (Conventional Commits types, breaking changes) is owned by `git-commit`; the work-order PR flow is `wo-loop` §9.
+
+
 # Git Workflow and Versioning
 
 ## Where it runs here (this system)

@@ -4,6 +4,11 @@ description: "Search the live web from the VM and get clean LLM-ready results, o
 tags: [4. Research, vm, KEEP, OpenMinis/MinisSkills, exa]
 ---
 
+## Boundary
+
+Owns live web search and fetch-by-URL from the VM (keyless). One-article extraction is `research-reader`; Firecrawl crawl/map is `firecrawl-research`; finding open-source code is `research-gem-seeker`; finding third-party skills is `internet-skill-finder`.
+
+
 # Research Search (Exa MCP, run on the VM)
 
 ## Where it runs here (this system)

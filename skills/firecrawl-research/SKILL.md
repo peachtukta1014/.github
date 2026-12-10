@@ -5,6 +5,11 @@ description: "Research the live web through the Firecrawl MCP that is already co
 tags: [4. Research, both, ours, mcp]
 ---
 
+## Boundary
+
+Owns the Firecrawl MCP path (search, scrape, map, crawl, research agent). When Firecrawl is not the point, keyless VM search is `research-search`.
+
+
 # firecrawl-research — the second research door (MCP, metered)
 
 ## Where it runs here (this system)

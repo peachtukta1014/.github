@@ -4,6 +4,11 @@ description: "Interface to MCP (Model Context Protocol) servers from the command
 tags: [1. Team + system, vm, KEEP, imported]
 ---
 
+## Boundary
+
+Owns how to call MCP from a shell (list tools, call a tool, JSON output). It is not a work-order door: pad/WO/room writes are `wo-loop` §2, booting a lane is `lane-boot`.
+
+
 # MCP-CLI
 
 ## Where it runs here (this system)

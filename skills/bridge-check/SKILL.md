@@ -60,16 +60,17 @@ Run **once** when any of these is true:
 
 Do not run it on a timer, and do not run it twice to be sure.
 
-## The four steps
+## Reporting the result
 
-1. **Run.** Call `bash /var/minis/shared/tools/bin/bridge_open_event.sh` directly on iSH
-   (through `shell_execute`). Run it once.
-2. **Read the verdict.** Note the verdict plus the `queued=` / `heartbeat=` tail it printed
+This skill is the **single owner of bridge policy**: `wo-loop` §7 and `lane-boot` §5 point here
+instead of restating it.
+
+1. **Read the verdict.** Note the verdict plus the `queued=` / `heartbeat=` tail it printed
    (and `delivered=` / `still queued:` when there was anything to drain).
    - data issues (`lanes.missing_pad` etc.) = a data problem, not a bridge problem; report it, do not fix it here.
    - any service not `active` → name the service; the opener restarts only `hq-core` and `ws-bridge`.
-3. **Report.** One line with the verdict verbatim plus the queued/heartbeat tail.
-4. If the result is `HEALED` or `FAILED` → the drained work wakes that lane; follow the boot-first rule.
+2. **Report.** One line with the verdict verbatim plus the queued/heartbeat tail.
+3. If the result is `HEALED` or `FAILED` → the drained work wakes that lane; follow the boot-first rule.
 
 ## Reading the dispatch result honestly
 

@@ -4,6 +4,11 @@ description: "Run real verification before claiming work is complete, fixed or p
 tags: [2. Dev discipline, vm, KEEP, obra/superpowers]
 ---
 
+## Boundary
+
+Owns evidence-before-assertion. The test loop itself is `tdd`; the closeout evidence rule for a work order is `wo-loop` §8.
+
+
 # Verification Before Completion
 
 ## Where it runs here (this system)

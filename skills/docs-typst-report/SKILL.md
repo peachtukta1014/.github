@@ -4,6 +4,11 @@ description: "Build professional PDF reports, papers and resumes with Typst, inc
 tags: [3. Documents, vm, KEEP+PATCH, hub (unverified)]
 ---
 
+## Boundary
+
+Owns report/paper/resume authoring in Typst. Converting an existing file in one shot is `docs-pdf-converter`; diagrams are `docs-diagram`.
+
+
 # Typst PDF Maker
 
 ## Where it runs here (this system)

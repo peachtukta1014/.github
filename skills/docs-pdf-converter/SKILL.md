@@ -5,6 +5,11 @@ compatibility: Python 3, pandoc, typst, py3-pillow; Alpine (iSH) / Termux (Andro
 tags: [3. Documents, vm, KEEP, OpenMinis/MinisSkills]
 ---
 
+## Boundary
+
+Owns the conversion pipeline (md/html/txt/images → PDF). Report and typography authoring is `docs-typst-report`; diagrams are `docs-diagram`.
+
+
 # pdf-converter
 
 ## Where it runs here (this system)

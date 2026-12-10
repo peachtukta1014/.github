@@ -4,6 +4,11 @@ description: "Extract the clean main article text or Markdown from a URL, withou
 tags: [4. Research, vm, KEEP, OpenMinis/MinisSkills]
 ---
 
+## Boundary
+
+Owns clean text/Markdown extraction from ONE known URL. Discovery is `research-search`; site crawl/map is `firecrawl-research`.
+
+
 # Web Content Extractor
 
 ## Where it runs here (this system)

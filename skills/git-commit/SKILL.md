@@ -5,6 +5,11 @@ license: MIT
 tags: [2. Dev discipline, vm, KEEP, imported]
 ---
 
+## Boundary
+
+Owns the commit message format only. Branching, PR flow and versioning policy are owned by `dev-git-workflow`.
+
+
 # Git Commit with Conventional Commits
 
 ## Where it runs here (this system)

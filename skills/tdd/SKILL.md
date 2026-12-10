@@ -4,6 +4,11 @@ description: "Test-driven development reference that makes the red-green loop pr
 tags: [2. Dev discipline, vm, KEEP, imported]
 ---
 
+## Boundary
+
+Owns the red-green test loop. The rule that no completion claim ships without evidence is `dev-verification-gate`.
+
+
 # Test-Driven Development
 
 ## Where it runs here (this system)
