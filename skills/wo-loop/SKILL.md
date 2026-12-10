@@ -26,6 +26,28 @@ is the only way state is touched.
 Booting is `lane-boot`'s job: `agent_boot` on the device, `bash bin/om-boot <lane>` on the VM.
 Never read a pad, a board row or a room file before boot has printed its resume block.
 
+## 1.1 When พี่พีช orders the work — she is `peach`, not a lane
+
+She has no pad and no lane inbox, so her order is recorded differently:
+
+| step | what happens |
+|---|---|
+| open | the order is opened on the **receiving** lane's pad with `from=peach` (device door `wo_open` with `from`, or `tools_run bin.wo --from peach`) |
+| start | the lane's first `working` pad write posts one `ack` line |
+| close | `RESULT ... ` goes to the room `team` addressed to **`owner`**, and wakes nobody — a wake to `peach` would never land |
+
+Rules that keep it clean:
+
+- A lane that relays her order **never uses its own name as `from`**; otherwise the ACK/RESULT
+  lands in the relayer's chat and she loses the answer.
+- The relay is still the lane's own door call: `wo_open` on the receiver's pad, then a
+  `room_post` note naming the WO id. Never open a second WO for work that is already open —
+  send a message instead.
+- Result proof: the room line `to=owner` (kind `done`) is the record; `result_to` in the close
+  JSON is where it went. Nothing is polled.
+- If she ordered inside a lane's own chat, that lane opens with `--from peach` and closes itself
+  the same way.
+
 ## 2. The doors — a pad/WO/room write has exactly one implementation
 
 | I want to | device door (minis-tools MCP) | typed door (gate `tools_run`) | the one VM implementation |
