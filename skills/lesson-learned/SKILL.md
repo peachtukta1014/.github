@@ -74,7 +74,7 @@ principle / Takeaway, one sentence each.
 
 Then record it where the team reads it — on the VM, in this order:
 
-1. Report file: `docs/reports/<lane>/YYYY-MM-DD-<slug>.md` holding the
+1. Report file: `the lane pad (default)` holding the
    lesson text above plus the evidence (commit SHAs, files, diff stat).
    Resolve/register its doc id with:
    `python3 bin/doc.py idfor docs/reports/<lane>/<file>.md`
@@ -101,3 +101,13 @@ Then record it where the team reads it — on the VM, in this order:
 
 Reflective, not prescriptive: "the approach here shows ...", never "you
 should have ...". Every claim points at a commit, file or line you read.
+
+## Pad first (Peach 2026-12-10)
+
+A lesson is work product, so its home is the lane pad, not a new document:
+
+    python3 bin/padlog.py --lane <lane> --log "lesson: <the pattern> -> <the principle> -> <what to do next time>"
+
+Write a file under `docs/reports/<lane>/` **only** when the lesson is reusable by another
+lane (`--reason cross-lane`), Peach asked for a file (`--reason asked`), or it is an audit
+of record (`--reason audit`). `bin/preflight.py --doc <path> --reason <why>` enforces it.

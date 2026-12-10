@@ -1,6 +1,6 @@
 ---
 name: gcp-cost-and-security-review
-description: "Review OUR GCP stack (Cloud Run / gen2 functions / Firebase project chincha-eeed6) for cost and security: instance sizing and billing, egress, budgets, service accounts, secrets and ingress. Run gcloud from the VM only. Adapted from the public cloud-gcp-waf skill (its body was the Cost Optimization pillar; rewritten here as a two-checklist review for our stack)."
+description: "Review our GCP stack (Cloud Run / gen2 / Firebase) on two checklists: cost (instances, CPU, egress, retention, budgets) and security (service accounts, secrets in /srv/secrets/vault, ingress, IAM). Run gcloud from the VM only. Adapted from cloud-gcp-waf."
 tags: [5. Ops + infra, vm, KEEP, imported]
 ---
 

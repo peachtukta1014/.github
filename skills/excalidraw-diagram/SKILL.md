@@ -1,6 +1,6 @@
 ---
 name: excalidraw-diagram
-description: "Generate a standard .excalidraw JSON diagram from text: boxes, ellipses, diamonds, bound text and bound arrows, with layout, text-measurement and validation rules. Use for an editable hand-off diagram, flowchart or mind-map the recipient will open and edit. Adapted from the public excalidraw-diagram skill, trimmed to the standard JSON mode only."
+description: "Emit editable diagrams as standard .excalidraw JSON (element schema, binding, layout, validation) for a hand-off previewed in the app. For real report diagrams use docs-diagram; for quick text diagrams use plantuml-ascii."
 tags: [3. Documents, vm, KEEP, imported]
 ---
 
@@ -23,7 +23,7 @@ Pick the tool by who consumes the output, not by habit:
 
 | Need | Tool here | Output |
 |---|---|---|
-| Real diagram inside a doc/report (PDF/SVG/PNG, printed or embedded) | VM skill `docs-diagram` | Typst + CeTZ, offline, `scripts/render_diagram.py`, SVG/PDF/PNG. Nothing installs on the device. |
+| Real diagram inside a doc/report (PDF/SVG/PNG, printed or embedded) | VM skill `docs-diagram` | Typst + CeTZ, offline, `the docs-diagram skill (its render_diagram.py)`, SVG/PDF/PNG. Nothing installs on the device. |
 | Quick text / sequence diagram readable in a terminal, PR or chat | VM skill `plantuml-ascii` | PlantUML `-utxt` ASCII art, installed on the VM only, run through the gate door. |
 | Editable hand-off: recipient must open, move boxes and re-export | **This skill** | `.excalidraw` JSON file; preview by opening the file in the app (`minis://workspace/...` link). No external site. |
 
