@@ -43,6 +43,8 @@ Rules that keep it clean:
 - The relay is still the lane's own door call: `wo_open` on the receiver's pad, then a
   `room_post` note naming the WO id. Never open a second WO for work that is already open —
   send a message instead.
+- The close sheet stores `result_to`, `opener` and `origin_notify`, so the archive itself
+  proves who was told (no need to trust the chat).
 - Result proof: the room line `to=owner` (kind `done`) is the record; `result_to` in the close
   JSON is where it went. Nothing is polled.
 - If she ordered inside a lane's own chat, that lane opens with `--from peach` and closes itself
