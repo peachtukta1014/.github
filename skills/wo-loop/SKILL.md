@@ -79,6 +79,25 @@ A question is a message, not a shell call.
   (`[waker] ... from <lane>`) and the same text sits in the room for the record.
 - A question never opens or closes work. If the answer changes scope, update the WO.
 
+## 4.1 How a message actually reaches the other chat — the write is the trigger
+
+1. `room_post` -> `bin/room post` appends the record **and** hands the same text to the one
+   ingest door `bin/gate/sse_dispatch.py`, once per addressed lane (the sender is skipped, so a
+   lane never echoes to itself).
+2. The door writes a wo/1 envelope (`type=NOTE`) and stamps a 24 h dedupe key
+   `(wo_id = message id, task, lane)`: a repeat answers `duplicate: true` and is never routed twice.
+3. The envelope is queued in the lane's inbox (Redis `n3:in:<lane>`) and a **wake job** is put on
+   the device queue.
+4. The device worker (already running on iSH) pops that job and runs
+   `waker.py --once --apply --lane <lane>`, which posts the pending items into that lane's chat
+   using `session_bind.json`.
+5. `delivery: queued-not-delivered` is the honest answer: the message exists, the chat does not
+   have it yet. Delivery proof is the lane's chat or `lanes/_mesh/inbox-archive/<lane>.jsonl`,
+   never the HTTP 201.
+
+**No timer, no poll loop.** The write is what wakes the receiver; the only sweep is the bridge
+opener (`bridge-check`), which drains what piled up while the bridge was down.
+
 ## 5. Every order is answered — ACK when you start, RESULT when you close
 
 | moment | what happens | emitted by |
