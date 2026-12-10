@@ -99,4 +99,4 @@ ticker normally does this in seconds).
 ## What to leave behind
 
 Nothing durable: a wake is an operation, not a fact. If the path kept dying, that is a lesson for
-the room (`bin/room post team --from <lane> --kind note "…"`) — not a pad entry and not a new file.
+the room (`room_post` `to=all`, `kind=note`) — not a pad entry and not a new file.
