@@ -26,6 +26,23 @@ Use it to verify a local web app: start its server, wait for the port, run a che
   browser test passed until it has.
 - The device has neither node modules nor Playwright: never run this here.
 
+### The runner, adapted for this VM (2026-12-10)
+
+| flag | why it exists here |
+|---|---|
+| `--cwd <dir>` | the monorepo case: run `npm run preview` inside `apps/app-shell` |
+| `--json` | one verdict line (`ok`, per-server `ready`, child `exit`) to paste as pad evidence |
+| `--timeout N` | default 45 s; a cold vite preview is slower than upstream's 30 s |
+
+Fixed defects, measured: the upstream version piped server output to an unread buffer, so a
+chatty dev server blocked and the port answered nothing (`RemoteDisconnected`); it also killed
+only the shell parent, leaving `python3 -m http.server` (and `vite`) alive on the port after the
+run. Now: server output goes to a log file, the child's whole process group is killed, and a
+port closed after exit is part of the contract.
+
+Proof run: `--server "python3 -m http.server 8799 ..." --port 8799 --json -- python3 -c <fetch>`
+-> `FETCH: ok-body`, `{"ok": true, ... "exit": 0}`, and `8799 still CLOSED` after the run.
+
 ## Where it runs here
 
 - How a call travels here is **law, delivered at every boot**: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`). Read it there — it is not restated per skill.
