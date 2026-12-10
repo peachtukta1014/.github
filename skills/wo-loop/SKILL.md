@@ -97,7 +97,10 @@ A question is a message, not a shell call.
 
 - Attach the job id (`WO-...`) when the question belongs to a work order, so the answer can
   be filed against it.
-- Every drained envelope is archived first in
+- A delivery marks its lane in the wake set (`n3:wake:dirty`) and queues **one** wake job;
+  a burst of messages therefore costs one run, never one race per message
+  (see `system/DELIVERY_QUEUES.md` for the six layers).
+- Every consumed envelope is archived first in
   `lanes/_mesh/inbox-archive/<lane>.jsonl` (raw body + `mesh_id`), so a question is recoverable.
 - Do not wait in a loop: post the ask and carry on. The reply arrives as a lane delivery
   (`[waker] ... from <lane>`) and the same text sits in the room for the record.
@@ -113,7 +116,7 @@ A question is a message, not a shell call.
 3. The envelope is queued in the lane's inbox (Redis `n3:in:<lane>`) and a **wake job** is put on
    the device queue.
 4. The device worker (already running on iSH) pops that job and runs
-   `waker.py --once --apply --lane <lane>`, which posts the pending items into that lane's chat
+   `waker.py --apply --lane <lane>`, which posts the pending items into that lane's chat
    using `session_bind.json`.
 5. `delivery: queued-not-delivered` is the honest answer: the message exists, the chat does not
    have it yet. Delivery proof is the lane's chat or `lanes/_mesh/inbox-archive/<lane>.jsonl`,

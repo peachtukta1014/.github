@@ -49,6 +49,32 @@ two copies drift apart.
 ## 3. Triggers
 
 The alias table is `registry/channels.json` (`aliases` inside each `channels[]` entry), which
+## What boot loads (and what it never loads)
+
+A boot is **identity + my memory + five rules**. Measured 2026-12-10 21:12: 5,462 bytes / 71 lines.
+
+```
+identity (read, not pointed)   lanes/<lane>/identity/SOUL.md printed IN FULL (~600b)
+lane card digest               owns / not owned here, 12 lines (full card: --print)
+my archive + all lanes         paths read from the lanes dir, never hardcoded
+active work                    the other lanes' pinned open WOs, one line each
+my pad                         active_task, open checklist, queue items, `next` + its source
+orders open                    Peach's chat orders not yet a WO (count + newest 3)
+complete (my lane)             the last 3 finished units with their evidence line
+core rules (5)                 rule 0 where to look · how to call · how work runs · how we talk · how it closes
+```
+
+It does **not** load the T0 card (a pointer: `bin/doc.py path t0.code`), the full 5 KB lane
+card, the channel law, the door tables, the system maps or the doc index — those are pointers,
+read on demand with `bin/doc.py path <id>`. `bash bin/om-boot <lane> --full` prints the whole law
+when a lane actually needs it (21,759 bytes); the default boot is the 71-line card above.
+
+Boot deliberately prints the identity **content** rather than a byte count: a lane that gets
+`soul.<lane> 612b` and nothing else has to read before it can act as itself.
+
+So when a chat is cleared: boot, read the pad, work. Never re-read the system to
+relearn what the five rules already say.
+
 `bin/om-boot` reads — Thai name, English name and scope id all resolve:
 
 | Lane | First call | Also accepted |

@@ -34,7 +34,7 @@ Run it through `shell_execute` directly on iSH. Run it **once**, then report the
 1. starts the device exec worker (the only VM → device path), idempotent;
 2. probes `hq-core` health over the ws tunnel; restarts it over SSH **only if dead**;
 3. probes the `ws-bridge` listener on 4301; restarts it over SSH **only if dead**;
-4. **drains each lane's inbox and pushes it into that lane's chat** (`waker.py --once --apply`) —
+4. **drains each lane's inbox and pushes it into that lane's chat** (`waker.py --apply`) —
    since 2026-12-05 deliveries are **event-driven**: the doors (`sse_dispatch` etc.) put a devq wake
    job on 2xx, the device worker BRPOPs it and `waker` pushes into the chat right away. The opener's
    drain stays as the safety net that catches anything that piled up while the bridge was closed;
@@ -77,8 +77,7 @@ instead of restating it.
 `sse_dispatch` step `[3/6] WS wake:` is delivery proof only when it is **non-empty**. An empty
 `{}` means "queued, not delivered" (the chat was asleep) — the JSON now says
 `"delivery": "queued-not-delivered"` in that case. Do not read HTTP 201 from the SSE step as
-"the lane has it": the SSE lands on the VM door, the device still has to drain (event-driven
-ticker normally does this in seconds).
+"the lane has it": the SSE lands on the VM door, the device still has to deliver (the queued wake job normally does this in seconds).
 
 ## Verdicts you may report
 

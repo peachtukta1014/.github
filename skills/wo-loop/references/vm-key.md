@@ -19,8 +19,10 @@ Canonical tool map: `$HQ_ROOT/system/TOOLS.md` (read it at boot).
 The doors and their exact commands live in `system/TOOL_CRIB.md` (read at boot):
 §0 typed operations, §1 transport boundaries, §5 shell. This file does not restate them.
 
-- `ws_exec` = small / structured commands over the WS tunnel (~1.3 s).
-- `om-ssh` = large / raw / bulk / interactive / root over tailnet.
+- `ws_exec` = the PRIMARY wire: small / structured / bulk / raw, over the one warm WS tunnel
+  (~1.3 s, no per-command cost). `--detach` returns at once for long jobs.
+- `om-ssh` = the dead-man wire: interactive / huge stdin / privileged root only. Never bulk,
+  never one message = one SSH (Peach 2026-12-10).
 - Resolve the route by job class: `bin/route.py resolve --lane L --class C`
   (names from `registry/transports.json`, never invented).
 - Full privilege on the VM: `ws_exec {"command": "...", "root": true}`.
