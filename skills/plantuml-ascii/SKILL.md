@@ -1,6 +1,6 @@
 ---
 name: plantuml-ascii
-description: "Generate ASCII-art diagrams with PlantUML text mode (-utxt for Unicode): sequence, class, activity and flowcharts. Use for terminal-, README- or email-friendly diagrams where images do not fit."
+description: "ASCII-art diagrams with PlantUML text mode (-utxt) - SEQUENCE diagrams only, which is what this VM renders correctly. For real diagrams (architecture, ER, flow) use docs-diagram: Typst -> SVG/PDF on the VM."
 license: MIT
 tags: [3. Documents, vm, KEEP, imported]
 ---
@@ -49,8 +49,8 @@ tools_run {"id":"tools.bin.plantuml-ascii","args":["--file","/tmp/d.puml","--asc
 tools_run {"id":"tools.bin.plantuml-ascii","args":["--check","--file","/tmp/d.puml"]}
 ```
 
-Raw shell (`plantuml -utxt d.puml`) also works, but only over `ws_exec`/`om-ssh` — the gate
-is the registered door, shell is the fallback.
+The gate is the **only** door: no hand-typed `plantuml`, never on the device. The tool id is
+`tools.bin.plantuml-ascii`; a missing id is reported, not worked around.
 
 ## Output Formats
 
@@ -218,36 +218,11 @@ db1 --> db2 : replicate
 @enduml
 ```
 
-## Command-Line Options
+## Options actually plumbed
 
-```bash
-# Specify output directory
-plantuml -txt -o ./output diagram.puml
-
-# Process all files in directory
-plantuml -txt ./diagrams/
-
-# Include dot files (hidden files)
-plantuml -txt -includeDot diagrams/
-
-# Verbose output
-plantuml -txt -v diagram.puml
-
-# Specify charset
-plantuml -txt -charset UTF-8 diagram.puml
-```
-
-## Ant Task Integration
-
-```xml
-<target name="generate-ascii">
-  <plantuml dir="./src" format="txt" />
-</target>
-
-<target name="generate-unicode-ascii">
-  <plantuml dir="./src" format="utxt" />
-</target>
-```
+The door exposes four flags and nothing else: `--file`, `--text`, `--ascii`, `--check`.
+Anything you read in the upstream PlantUML manual that is not one of these is not available;
+do not hand-run the binary to obtain it.
 
 ## Tips for Better ASCII Diagrams
 
@@ -289,22 +264,9 @@ plantuml -txt -charset UTF-8 diagram.puml
 
 ## Quick Reference
 
-```bash
-# Create sequence diagram in ASCII
-cat > seq.puml << 'EOF'
-@startuml
-Alice -> Bob: Request
-Bob --> Alice: Response
-@enduml
-EOF
-
-plantuml -txt seq.puml
-cat seq.atxt
-
-# Create with Unicode
-plantuml -utxt seq.puml
-cat seq.utxt
-```
+A sequence of 30 lines or less goes inline with `--text`. Anything longer is written to a
+`.puml` file on the VM (through `ws_exec`) and rendered with `--file`. One call, one output file
+next to the source.
 
 ## Troubleshooting
 
@@ -318,7 +280,8 @@ cat seq.utxt
 
 **Problem**: Command not found
 
-- **Solution**: Install PlantUML or use Java JAR directly
+- **Solution**: the tool is missing from the VM — report it to the owning lane. Never install
+  anything here, and there is no jar path to fall back to.
 
 **Problem**: Output file not created
 
@@ -329,11 +292,8 @@ cat seq.utxt
 `/usr/bin/plantuml` (PlantUML 1.2020.02) with OpenJDK 25 - nothing to install. Run it on the VM, never
 on the device (the device has no JVM):
 
-```bash
-cd "$HQ_ROOT"
-plantuml -utxt -charset UTF-8 diagram.puml   # writes diagram.utxt next to it
-sed 's/ *$//' diagram.utxt                   # trim the trailing padding before pasting anywhere
-```
+Rendering is one gate call with `--file`; the `.utxt` lands next to the source. Trim trailing
+spaces before pasting it anywhere — the output pads every line.
 
 What it is good for, measured on real diagrams:
 

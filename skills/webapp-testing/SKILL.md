@@ -15,9 +15,16 @@ tags: [reference, vm-only-content, KEEP]
 
 ## Usage
 
-Use it to verify local web apps with Playwright: run the bundle, capture screenshots, view browser logs. Read the full guidance from the upstream repo; execute the runner below ON THE VM (the device has no Playwright).
+Use it to verify a local web app: start its server, wait for the port, run a check, then clean up.
 
-- Ours (runs on the VM): scripts/with_server.py - our VM-side runner (ws_exec / om-ssh).
+- Ours (runs on the VM): `skills/webapp-testing/scripts/with_server.py` — a plain server runner
+  (node v22 is installed there). It has **no registered gate tool**, so it is shell work on the
+  VM by job class: `ws_exec`, per `system/TOOL_CRIB.md` §0.
+- **Measured 2026-12-10:** Playwright is NOT installed on the VM (`python playwright` missing,
+  `npx playwright` missing). The runner starts a server and runs your own script; browser
+  automation only exists after a lane installs Playwright inside that repo — do not claim a
+  browser test passed until it has.
+- The device has neither node modules nor Playwright: never run this here.
 
 ## Where it runs here
 
