@@ -16,7 +16,7 @@ tags: [6. Data, vm, KEEP, imported]
 
 - **Device (iSH/phone): scratch only** — never clone a repo into
   `/var/minis/workspace`; never install faiss/a vector DB just to try it.
-- **VM (`/srv/repos/hq/vm-hq-core`, via `ws_exec`):** where a future store
+- **VM (`$HQ_ROOT`, via `ws_exec`):** where a future store
   would be installed, benchmarked and served. Today: numpy/sklearn exist,
   faiss/chromadb/qdrant do not.
 

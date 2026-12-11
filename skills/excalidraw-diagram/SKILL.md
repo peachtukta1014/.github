@@ -12,7 +12,7 @@ frontmatter, no animation metadata. The recipient opens and edits it.
 ## Where it runs here
 
 - **Device (scratch only):** draft content / a throwaway generator; nothing
-  rendered or installed here. **VM (`/srv/repos/hq/vm-hq-core`):** file of
+  rendered or installed here. **VM (`$HQ_ROOT`):** file of
   record lives here (or its target repo); write via `ws_exec --script`, validate
   on the VM. Preview = open the file in the app (`minis://workspace/...`).
 - **No installs/clones on the device**, and no third-party web editor (below).

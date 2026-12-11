@@ -10,9 +10,9 @@ tags: [6. Data, vm, KEEP, imported]
 
 - **Device (iSH/phone): scratch only** — never clone a repo into
   `/var/minis/workspace`; never install `hf`/`huggingface_hub` just to try it.
-- **VM (`/srv/repos/hq/vm-hq-core`, via `ws_exec`):** run every `curl` here —
+- **VM (`$HQ_ROOT`, via `ws_exec`):** run every `curl` here —
   the VM has the network. Gated/private datasets: read the token **on the VM**
-  from `/srv/secrets/vault` (e.g. under `tokens/`/`env/` — list names only,
+  from `$HQ_VAULT` (e.g. under `tokens/`/`env/` — list names only,
   never print values) into a shell variable inside the same VM command.
   **Never paste a token into a chat, commit, or a literal command line**
   that gets logged; send it as an `Authorization: Bearer` header built on
@@ -49,7 +49,7 @@ curl -s "https://datasets-server.huggingface.co/rows?dataset=stanfordnlp/imdb&co
 
 - Public: no auth. Gated/private: add
   `-H "Authorization: Bearer $HF_TOKEN"` where `$HF_TOKEN` is populated
-  **on the VM** from `/srv/secrets/vault` in the same command (no echo, no
+  **on the VM** from `$HQ_VAULT` in the same command (no echo, no
   chat). If the vault has no usable token, report that — do not invent one
   or ask anyone to paste one.
 

@@ -13,7 +13,7 @@ in a pnpm project. Run every command from the target repo root **on the VM**.
 
 - **Device (iSH/phone): scratch only** — never clone a repo into
   `/var/minis/workspace`; never install pnpm/deps just to try this skill.
-- **VM (`/srv/repos/hq/vm-hq-core` and target repos, via `ws_exec`/`om-ssh`):**
+- **VM (`$HQ_ROOT` and target repos, via `ws_exec`/`om-ssh`):**
   the repo, `curl`/`jq`/`node`/`npm`/`pnpm`/`corepack`, and network access to
   `registry.npmjs.org` + `api.github.com`. Preflight probes run in temp dirs.
 

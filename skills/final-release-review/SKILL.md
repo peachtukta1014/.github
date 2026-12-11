@@ -1,6 +1,6 @@
 ---
 name: final-release-review
-description: "Audit a release candidate against the previous tag in peachtukta1014/king-prawn-app: plain git tags (no Release Please), the HQ verification gate, contract and docs audit, ending in a BLOCKED or GREEN-LIGHT-TO-SHIP verdict. Use before cutting or shipping a release."
+description: "Audit a release candidate against the previous tag in the app repo: plain git tags (no Release Please), the HQ verification gate, contract and docs audit, ending in a BLOCKED or GREEN-LIGHT-TO-SHIP verdict. Use before cutting or shipping a release."
 allowed-tools: [shell_execute, file_write, file_edit, file_read]
 tags: [2. Dev discipline, vm, KEEP, imported]
 ---
@@ -21,7 +21,7 @@ result — the gate run is the evidence.
   the VM to "check quickly", and never in `/var/minis/workspace` — that is
   scratch, not a checkout. Do not clone a repo there to look at code.
 - **Canonical files / records = VM.** Tag/diff inspection happens against
-  the VM working copy `/srv/repos/king-prawn-app` via `ws_exec`
+  the VM working copy `$KP_APP` via `ws_exec`
   (`python3 /var/minis/shared/tools/bin/ws_exec.py --script /tmp/x.sh`),
   and the verdict/evidence is recorded on the VM (pad/room via the wo doors).
 - **Deploy = VM only,** through `registry/deploy_targets.json` +
@@ -32,14 +32,14 @@ result — the gate run is the evidence.
   `which <tool>` on the VM first. There is no API-key ritual here: do not
   set, unset or strip `OPENAI_API_KEY` or any other key for this review —
   no live model/API calls are part of it, and secrets never travel (they are
-  read on the VM from `/srv/secrets/vault/`).
+  read on the VM from `$HQ_VAULT/`).
 
 ## Our release model (read first)
 
-- Tags are **plain git tags** on `peachtukta1014/king-prawn-app`. There is no
+- Tags are **plain git tags** on `the app repo`. There is no
   Release Please, no release PR, no manifest/snapshot dance: a human tags a
   commit, and `BASE_TAG` is the previous such tag. Verify with
-  `git ls-remote --tags git@github.com:peachtukta1014/king-prawn-app.git`
+  `git ls-remote --tags git@github.com:the app repo.git`
   (run on the VM, where the SSH key lives) or the github MCP
   (`gate_call category=github`). Measured 2026-12-10: the repo currently has
   **0 tags** — when `ls-remote` returns none, say so and fall back to an
@@ -52,7 +52,7 @@ result — the gate run is the evidence.
 
 ## The gates (both, with fresh output)
 
-Run on the VM via `ws_exec`, from `/srv/repos/hq/vm-hq-core`, and quote the
+Run on the VM via `ws_exec`, from `$HQ_ROOT`, and quote the
 real numbers — a verdict without them is unsupported:
 
 ```sh
@@ -64,9 +64,9 @@ Plus the tag/diff evidence for the app repo (VM):
 
 ```sh
 scripts/find_latest_release_tag.sh origin 'v*'   # from this skill dir; see scripts/
-git -C /srv/repos/king-prawn-app log --oneline -1 <TARGET>
-git -C /srv/repos/king-prawn-app diff --stat BASE...TARGET
-git -C /srv/repos/king-prawn-app diff --name-status BASE...TARGET
+git -C $KP_APP log --oneline -1 <TARGET>
+git -C $KP_APP diff --stat BASE...TARGET
+git -C $KP_APP diff --name-status BASE...TARGET
 ```
 
 ## Modes
@@ -114,7 +114,7 @@ contract after review invalidates the verdict: re-review the new candidate.
 
 1. **Pin inputs.** `BASE_TAG` (script below; user-specified base wins, still
    refresh tags), TARGET commit sha, review mode, intended type. Record the
-   GitHub compare URL for `peachtukta1014/king-prawn-app`.
+   GitHub compare URL for `the app repo`.
 2. **Map the diff.** `--stat`, `--dirstat`, `--name-status`, log order;
    identify high-risk areas; read changed tests as behaviour evidence.
 3. **Run both gates** above; attach output (counts, timestamps) as evidence.
@@ -139,13 +139,13 @@ contract after review invalidates the verdict: re-review the new candidate.
 ## Output format (required)
 
 One copyable block, English, repo-relative paths only, bare compare URL
-`https://github.com/peachtukta1014/king-prawn-app/compare/<BASE>...<TARGET-sha>`:
+`https://github.com/the app repo/compare/<BASE>...<TARGET-sha>`:
 
 ```markdown
 ### Release readiness review (<BASE_TAG> -> TARGET <ref>)
 
 ### Diff
-https://github.com/peachtukta1014/king-prawn-app/compare/<BASE>...<target-sha>
+https://github.com/the app repo/compare/<BASE>...<target-sha>
 
 ### Release intent
 - Review mode: <pre-release planning | final candidate>

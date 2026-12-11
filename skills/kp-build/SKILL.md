@@ -28,8 +28,8 @@ Output lands in `/var/minis/shared/king-prawn/dist-e2e`; the server is
 
 ## Where things are
 
-- VM repo (primary working copy): `/srv/repos/king-prawn-app`
-- GitHub `peachtukta1014/king-prawn-app`: **backup copy only**, pushed up after the work
+- VM repo (primary working copy): `$KP_APP`
+- GitHub `the app repo`: **backup copy only**, pushed up after the work
 - deploy input: VM `apps/<app>/dist` (`kp-build --upload`) → `bin/deploy-<target>.sh` on the VM
 - device source copy: `/var/minis/shared/king-prawn/build` (disposable)
 - dist + server: `/var/minis/shared/king-prawn/{dist-e2e,serve.sh}`

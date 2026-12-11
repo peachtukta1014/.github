@@ -40,7 +40,9 @@ Run it through `shell_execute` directly on iSH. Run it **once**, then report the
    drain stays as the safety net that catches anything that piled up while the bridge was closed;
 5. marks those rows `delivered` in `mesh_messages` (`bin/mesh_mark.py`) so stats match reality;
 6. publishes the on-demand heartbeat (`bin/mesh_watch.py --beat-only`) — **verdict must never say
-   healthy with a stale heartbeat** (this used to fail silently via `$VM_REPO`, now uses the fixed path);
+   healthy with a stale heartbeat** (this used to fail silently via an unset `$VM_REPO`). The VM root is one
+name now — `$HQ_ROOT`, exported by `ws-bridge.service` and `/etc/profile.d/10-hq-root.sh` — so remote
+commands say `cd $HQ_ROOT`, never a literal absolute VM path (code literals are drift: `bin/drift_device.sh`);
 7. prints exactly one verdict — **every branch always carries `queued=` and `heartbeat=`**.
 
 ## After the opener: the woken lane boots FIRST

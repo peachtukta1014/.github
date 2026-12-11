@@ -7,9 +7,9 @@ tags: [2. Dev discipline, vm, KEEP, imported]
 # Jest Testing
 
 > **Status on this VM (checked 2026-12-10): no Jest suite exists.**
-> `rg --files /srv/repos -g 'jest.config*'` → 0 files; `*.test.ts*` → 0;
+> `rg --files $HQ_ROOT/../.. -g 'jest.config*'` → 0 files; `*.test.ts*` → 0;
 > no `package.json` declares a `jest` dependency. The 105 `*.test.*` files
-> under `/srv/repos` are all `node:test` (`.test.mjs`/`.js`), e.g.
+> under `$HQ_ROOT/../..` are all `node:test` (`.test.mjs`/`.js`), e.g.
 > `npm test` → `node --test --test-concurrency=1 "test/*.test.mjs"` in
 > `apps/reno-planner-app/template`. Everything below is a **reference** for
 > the first project that adopts Jest, not a runnable-here recipe.
@@ -18,7 +18,7 @@ tags: [2. Dev discipline, vm, KEEP, imported]
 
 - **Device (iSH/phone): scratch only** — read/draft here. Never clone a repo
   into `/var/minis/workspace`; never install Jest/deps just to try this skill.
-- **VM (`/srv/repos/hq/vm-hq-core`, via `ws_exec`/`om-ssh`):** the repo, its
+- **VM (`$HQ_ROOT`, via `ws_exec`/`om-ssh`):** the repo, its
   real test suites, tools and network. A Jest command runs only inside a
   project that already declares Jest — on the VM today that is none of them;
   run the suite that project actually has (`npm test`) instead.

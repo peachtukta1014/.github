@@ -13,8 +13,8 @@ Take aesthetic risk only where it serves the shop's daily work.
 
 ## Where it runs here
 
-- King Prawn app source: VM `/srv/repos/hq/vm-hq-core` is the HQ repo; the
-  app itself is VM `/srv/repos/king-prawn-app`. Builds/tests run on the
+- King Prawn app source: VM `$HQ_ROOT` is the HQ repo; the
+  app itself is VM `$KP_APP`. Builds/tests run on the
   DEVICE via `/var/minis/shared/tools/bin/kp-build`; canonical files and
   deploy live on the VM.
 - The visual layer was separated 2026-12-10. Before designing, read on
@@ -105,7 +105,7 @@ invite the next action.
 ## Finish with a real build (evidence, not assertion)
 
 1. Edit only the files in the table above, on the VM in
-   `/srv/repos/king-prawn-app`.
+   `$KP_APP`.
 2. Build on the device: `/var/minis/shared/tools/bin/kp-build`
    (no `--pwa` claim under iSH unless it actually ran).
 3. Report: files changed, token values changed (old → new), plain-Thai

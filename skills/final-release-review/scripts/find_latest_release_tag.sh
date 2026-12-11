@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # find_latest_release_tag.sh — newest matching git tag in an app repo.
 # Adapted for HQ: run ON THE VM inside the app repo (the SSH key lives there),
-# e.g.  cd /srv/repos/king-prawn-app && \
-#       /srv/repos/hq/vm-hq-core/skills/final-release-review/scripts/find_latest_release_tag.sh origin 'v*'
+# e.g.  cd $KP_APP && \
+#       $HQ_ROOT/skills/final-release-review/scripts/find_latest_release_tag.sh origin 'v*'
 # Falls back to `git ls-remote --tags` when the local repo has no tags yet,
 # and says so plainly (king-prawn-app had 0 tags as of 2026-12-10) instead of
 # inventing one — the caller then names an explicit base commit.

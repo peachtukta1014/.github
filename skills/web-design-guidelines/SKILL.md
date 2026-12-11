@@ -12,8 +12,8 @@ read the files, check them against the bundled rules, cite lines.
 
 ## Where it runs here
 
-- King Prawn app source: VM `/srv/repos/hq/vm-hq-core` is the HQ repo; the
-  app itself is VM `/srv/repos/king-prawn-app`. Builds/tests run on the
+- King Prawn app source: VM `$HQ_ROOT` is the HQ repo; the
+  app itself is VM `$KP_APP`. Builds/tests run on the
   DEVICE via `/var/minis/shared/tools/bin/kp-build`; canonical files and
   deploy live on the VM.
 - The visual layer was separated 2026-12-10: ALL colours/radii/tap sizes
@@ -55,7 +55,7 @@ above. Never silently re-pin mid-review.
 
 - Default scope when no files are named:
   `apps/app-shell/src/**` + `packages/ui-kit/src/**` in
-  `/srv/repos/king-prawn-app` (visual layer only; respect the NEVER-edit
+  `$KP_APP` (visual layer only; respect the NEVER-edit
   list above when proposing fixes).
 - If the user names files or a pattern, review exactly that.
 - Read `tokens.css` and `MAP.md` first so token-level findings land in

@@ -118,7 +118,7 @@ Example:
 Run exactly this script:
 
 ```bash
-python scripts/migrate.py --verify --backup
+python3 scripts/migrate.py --verify --backup
 ```
 
 Do not modify the command or add additional flags.
@@ -473,7 +473,7 @@ Task Progress:
 
 **Step 1: Analyze the form**
 
-Run: `python scripts/analyze_form.py input.pdf`
+Run: `python3 scripts/analyze_form.py input.pdf`
 
 This extracts form fields and their locations, saving to `fields.json`.
 
@@ -483,17 +483,17 @@ Edit `fields.json` to add values for each field.
 
 **Step 3: Validate mapping**
 
-Run: `python scripts/validate_fields.py fields.json`
+Run: `python3 scripts/validate_fields.py fields.json`
 
 Fix any validation errors before continuing.
 
 **Step 4: Fill the form**
 
-Run: `python scripts/fill_form.py input.pdf fields.json output.pdf`
+Run: `python3 scripts/fill_form.py input.pdf fields.json output.pdf`
 
 **Step 5: Verify output**
 
-Run: `python scripts/verify_output.py output.pdf`
+Run: `python3 scripts/verify_output.py output.pdf`
 
 If verification fails, return to Step 2.
 ````
@@ -935,7 +935,7 @@ For most utility scripts, execution is preferred because it's more reliable and 
 **analyze_form.py**: Extract all form fields from PDF
 
 ```bash
-python scripts/analyze_form.py input.pdf > fields.json
+python3 scripts/analyze_form.py input.pdf > fields.json
 ```
 
 Output format:
@@ -949,14 +949,14 @@ Output format:
 **validate_boxes.py**: Check for overlapping bounding boxes
 
 ```bash
-python scripts/validate_boxes.py fields.json
+python3 scripts/validate_boxes.py fields.json
 # Returns: "OK" or lists conflicts
 ```
 
 **fill_form.py**: Apply field values to PDF
 
 ```bash
-python scripts/fill_form.py input.pdf fields.json output.pdf
+python3 scripts/fill_form.py input.pdf fields.json output.pdf
 ```
 ````
 
@@ -969,7 +969,7 @@ When inputs can be rendered as images, have the agent analyze them:
 
 1. Convert PDF to images:
    ```bash
-   python scripts/pdf_to_images.py form.pdf
+   python3 scripts/pdf_to_images.py form.pdf
    ```
 
 2. Analyze each page image to identify form fields

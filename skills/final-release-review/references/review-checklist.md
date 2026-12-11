@@ -1,20 +1,20 @@
 # Release Diff Review Checklist
 
 Operational companion to `../SKILL.md` (the SKILL is normative). Adapted:
-plain git tags on `peachtukta1014/king-prawn-app`, HQ gates, no Release
+plain git tags on `the app repo`, HQ gates, no Release
 Please, no API-key ritual.
 
 ## Establish the review inputs
 
 - Latest tag: run `../scripts/find_latest_release_tag.sh origin 'v*'` on the
-  VM inside `/srv/repos/king-prawn-app`, or
-  `git ls-remote --tags git@github.com:peachtukta1014/king-prawn-app.git`.
+  VM inside `$KP_APP`, or
+  `git ls-remote --tags git@github.com:the app repo.git`.
   If it returns none (true on 2026-12-10), record "no tags" and take the base
   commit from the caller.
 - TARGET: default `origin/main`; record the exact commit sha.
 - Mode (planning vs final candidate) and intended type, each with its evidence.
 - HQ gates, fresh output, both quoted in the report:
-  `bin/verify_gate.sh` in `/srv/repos/hq/vm-hq-core` (expect 40 passed /
+  `bin/verify_gate.sh` in `$HQ_ROOT` (expect 40 passed /
   0 failed) and `bin/wo.py status`.
 - Diff map: `git diff --stat BASE...TARGET`, `--dirstat=files,0`,
   `git log --oneline --reverse BASE..TARGET`, `--name-status`.

@@ -1,6 +1,6 @@
 ---
 name: gcp-cost-and-security-review
-description: "Review our GCP stack (Cloud Run / gen2 / Firebase) on two checklists: cost (instances, CPU, egress, retention, budgets) and security (service accounts, secrets in /srv/secrets/vault, ingress, IAM). Run gcloud from the VM only. Adapted from cloud-gcp-waf."
+description: "Review our GCP stack (Cloud Run / gen2 / Firebase) on two checklists: cost (instances, CPU, egress, retention, budgets) and security (service accounts, secrets in $HQ_VAULT, ingress, IAM). Run gcloud from the VM only. Adapted from cloud-gcp-waf."
 tags: [5. Ops + infra, vm, KEEP, imported]
 ---
 
@@ -15,13 +15,13 @@ change. Deploys stay behind the existing doors (`bin/deploy-*.sh`).
 
 - **Device (scratch only):** read this file, draft findings. No `gcloud`, no
   credentials, no installs on the device — ever.
-- **VM (`/srv/repos/hq/vm-hq-core`):** all inspection runs here — registry,
+- **VM (`$HQ_ROOT`):** all inspection runs here — registry,
   deploy scripts, and `gcloud` through `ws_exec` (`--script` for multi-line).
   Records/findings live on the VM or in the target repo.
 - **No installs or clones on the device:** nothing to install anywhere —
   `gcloud` on the VM is the tool; if it is missing, report that, do not
   work around it. Never accept a key pasted into a chat; keys live only in
-  `/srv/secrets/vault` (see Security).
+  `$HQ_VAULT` (see Security).
 
 ## Ground truth — read before reviewing
 
@@ -30,7 +30,7 @@ change. Deploys stay behind the existing doors (`bin/deploy-*.sh`).
    `chincha-eeed6`; targets `reno`, `chinchaflow`, `king-prawn-app` (firebase,
    with `handler: bin/deploy-<name>.sh`), `trunk` (VM systemd services), plus
    code-only targets with no deploy surface. Credentials pointer:
-   `creds.firebase_sa.path` = `/srv/secrets/vault/auth/firebase-sa.json`.
+   `creds.firebase_sa.path` = `$HQ_VAULT/auth/firebase-sa.json`.
 2. `bin/deploy-*.sh` + `bin/deploy_lib.sh` — the only deploy doors
    (reno, chinchaflow, king-prawn-app, trunk). `deploy_lib.sh: firebase_cli()`
    exports `GOOGLE_APPLICATION_CREDENTIALS` from the vault SA. Note the real
@@ -103,7 +103,7 @@ checked — no access". No evidence, no claim.
   as its own dedicated SA. **Default compute SA anywhere = finding.**
   Flag shared SAs across unrelated services just as much.
 - [ ] **Keys only in the vault:** credentials live only under
-  `/srv/secrets/vault` (e.g. `auth/firebase-sa.json`, `env/<app>/`) and are
+  `$HQ_VAULT` (e.g. `auth/firebase-sa.json`, `env/<app>/`) and are
   injected at deploy time. Secret Manager is preferred over env files for
   new secrets; an env file in the repo, or a value in git history, is a
   critical finding. **No SA JSON in the repo** — scan the target repo for
