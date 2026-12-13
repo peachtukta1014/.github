@@ -40,7 +40,9 @@ the arithmetic.
 **Scope the iSH shell when you delegate.** The child runs its shell on the *phone*, as root, and
 inherits the parent's file access. So: no reading device secrets or environment values, no work
 that should live on the VM done locally, and a sub-agent that only needs to read gets read-only
-tasks. Heavy jobs belong on the VM through the ONE warm WS tunnel (`ws_exec.py --command/--script`, `--detach` for long jobs), never in the phone's shell; `om-ssh` is the dead-man wire for interactive / root / huge stdin only.
+tasks. Heavy jobs belong on the VM through the ONE warm WS tunnel (`ws_exec.py --command/--script`, `--detach` for long jobs). A detached run prints `DETACHED <log path>`: read that log through the gate
+(`tools_run bin.logs` -> `list` / `show <name>`) instead of sleeping in the dark; the log line with
+`rc=` is the evidence that the job finished, not a wait), never in the phone's shell; `om-ssh` is the dead-man wire for interactive / root / huge stdin only.
 
 
 Two consequences for the pattern above:
