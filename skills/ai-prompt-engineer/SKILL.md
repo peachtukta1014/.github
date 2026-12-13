@@ -96,11 +96,11 @@ Rules:
 - Put the loop on the pad as a checklist, then tick items only as each is
   proven:
   `python3 bin/padlog.py --lane <lane> --checklist '[{"n":1,"step":"draft prompt v1","status":"todo","evidence":""},{"n":2,"step":"test set passes","status":"todo","evidence":""}]'`
-  `python3 bin/wo.py tick --lane <lane> --items 1 --evidence "<test output / file path>"`
+  `wo_tick` (device door) or `tools_run bin.wo` — `tick --items 1 --evidence "<test output / file path>"`
 - Convergence: stop at 3 rounds or when the rubric score stops improving;
   log every round (score + evidence) — the trajectory is the audit trail.
 - Final gate before claiming done: run `bin/verify_gate.sh` on the VM and
-  keep its real result; close with `python3 bin/wo.py close --lane <lane>
+  keep its real result; close with `wo_close` (or `tools_run bin.wo`) — `close --lane <lane>
   --evidence "<verify_gate output + prompt path + test results>"`.
 
 Detail: `references/evaluation-frameworks.md`.

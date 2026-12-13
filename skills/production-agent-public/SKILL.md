@@ -116,11 +116,20 @@ Suitable for quick testing, temporary runs, and modifying while running.
 - Requires Python 3.10+ and `pip install -r requirements.txt`
 - Deliverables: directly executable command sequence
 
-### 🥉 Windows (suitable for environments without Docker)
+### 🥉 Scheduled / unattended runs — this team's real route
 
-- Requires manually installing Python 3.10+ and configuring environment variables
-- Use Windows Task Scheduler for scheduled tasks
-- Deliverables: `install.bat` installation script + Task Scheduler configuration instructions
+There is no Windows here; a service that must keep running lives on the VM, and a task that
+must fire on a clock has three doors, in this order:
+
+| need | door | note |
+|---|---|---|
+| a service that must stay up | VM `systemd` unit + `systemctl enable` (root via `ws_exec --root`) | the VM never dials the device |
+| a one-off later prompt in this chat | `minis-scheduled create --after/--interval/--time` | fires while the app runs; saved across restarts |
+| must fire even if the app is closed | Apple Shortcuts automation | the only guaranteed clock on the device |
+
+- Deliverable: the unit file (or the `minis-scheduled` command with its id) and the log path
+  it writes, so the run is verifiable afterwards (`tools_run bin.logs` for VM jobs).
+- Never schedule with `cron`/`at`/`nohup` loops on the phone: iOS suspends the app and the loop dies silently.
 
 ## Activation Example
 

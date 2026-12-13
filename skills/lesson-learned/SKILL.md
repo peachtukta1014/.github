@@ -82,7 +82,7 @@ Then record it where the team reads it — on the VM, in this order:
 2. Lane pad line (the one write door for pads):
    `python3 bin/padlog.py --lane <lane> --log "lesson: <principle> — <file> (see docs/reports/<lane>/<file>.md)"`
 3. If a WO owns the change, close it with evidence:
-   `python3 bin/wo.py close --lane <lane> --evidence "<commit sha> + docs/reports/<lane>/<file>.md + padlog line>"`
+   `wo_close` (device door) or `tools_run bin.wo` — `close --lane <lane> --evidence "<commit sha> + docs/reports/<lane>/<file>.md + padlog line>"`
    (fill `--wo`/title per `python3 bin/wo.py close --help`; never close on
    assertion alone).
 
