@@ -129,11 +129,60 @@ HOME=/home/ubuntu npx playwright install chromium
   shell door; an accidental install rewrites trunk `package.json`, adds `package-lock.json` and
   `node_modules/playwright` (recover with `git checkout -- package.json` + remove the lock/dirs).
 
+## Login — how a test gets into the app (ask Peach once, never again)
+
+The app signs in with **Firebase Auth email + password**. There is no `kp.session` cookie to
+inject. Credentials are never written in this file, in a test script, or in a commit — read them
+from the vault at run time:
+
+`/srv/secrets/vault/env` is **`700 root:root`** — a lane user cannot read it. Run the test
+script as root through the gate (`ws_exec --root --script …`) and source the file there:
+
+```sh
+set -a; . /srv/secrets/vault/env/king-prawn/app-accounts.env; set +a
+# $KP_APP_URL  $KP_QA_AGENT_EMAIL  $KP_QA_AGENT_PASSWORD   (role admin, approved 2026-12-16)
+```
+
+Measured 2026-12-16: as `ubuntu` the source dies `Permission denied`; as root the sign-in returns
+`token_len=990`. Values in the env file must be quoted — an unquoted `(…)` value breaks `.`.
+
+**Browser test — drive the real form, no shortcuts:**
+
+```js
+await page.goto(process.env.KP_APP_URL);
+await page.fill('input[type="email"]', process.env.KP_QA_AGENT_EMAIL);
+await page.fill('input[type="password"]', process.env.KP_QA_AGENT_PASSWORD);
+await page.click('button[type="submit"]');
+await page.waitForSelector('.kp-shell');          // logged-in frame
+```
+
+**API-level check — the same call the app makes, then reuse the token:**
+
+```sh
+API=$(python3 -c 'import json;print(json.load(open("/srv/secrets/vault/env/king-prawn-firebase.env.json"))["apiKey"])')
+TOKEN=$(curl -s "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$API" \
+  -H 'Content-Type: application/json' \
+  -d "{\"email\":\"$KP_QA_AGENT_EMAIL\",\"password\":\"$KP_QA_AGENT_PASSWORD\",\"returnSecureToken\":true}" \
+  | python3 -c 'import json,sys;print(json.load(sys.stdin).get("idToken","") or "")')
+```
+
+Facts that save a round-trip:
+
+- A self-signed-up account lands **unapproved**: it can log in but reads no shop data until an
+  admin presses อนุมัติ in ☰ → สมาชิก. The QA account in the vault is already approved
+  (verified 2026-12-16, role `admin`).
+- App data lives in Firestore database **`king-prawn`** (project `chincha-eeed6`) — app structure,
+  separate from team data. A test reads the app there, never the team store.
+- Login fails? Check `approved` + `role` on `kp_users/<uid>` first (Firestore REST with
+  `/srv/secrets/vault/auth/firebase-sa.json`), before suspecting the password.
+- The members screen has **no delete button and no search filter** (verified live 2026-12-16); a
+  test must not assert on controls that do not exist.
+
 ## Rules
 
 1. **No claim without a run.** Paste the verdict line with its real numbers; a screenshot alone
    is not a pass.
-2. Logged-in screens: the app reads `kp.session`; inject it with `--cookie`, and never print it.
+2. Logged-in screens: sign in with the vault credentials (see *Login* below) — there is no session cookie to inject; never print a token or a password, print only `len()`.
 3. Screenshots go to `/tmp` or `/home/ubuntu/tooling/pw/` — never into the repo, never committed.
 4. Local dev server: `scripts/with_server.py --cwd apps/app-shell --json -- <check>`; a deployed
    URL needs no server.
