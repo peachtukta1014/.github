@@ -23,7 +23,8 @@ is the only way state is touched.
 
 ## 1. Boot first
 
-Booting is `lane-boot`'s job: `agent_boot` on the device, `bash bin/om-boot <lane>` on the VM.
+Booting is `lane-boot`'s job: `agent_boot {"lane":"<lane>"}` (lane required, no default) on the
+device; `bash bin/om-boot <lane>` only from a VM shell — the same one program, never a second door.
 Never read a pad, a board row or a room file before boot has printed its resume block.
 
 ## 1.1 When พี่พีช orders the work — she is `peach`, not a lane
@@ -33,7 +34,7 @@ She has no pad and no lane inbox, so her order is recorded differently:
 | step | what happens |
 |---|---|
 | open | the order is opened on the **receiving** lane's pad with `from=peach` (device door `wo_open` with `from`, or `tools_run bin.wo --from peach`) |
-| start | the lane's first `working` pad write posts one `ack` line |
+| start | the lane's first `working` pad write auto-posts ONE `ack` - to `all` when the opener is peach, to the ordering lane otherwise (see S5); never hand-post an ack to `owner`/`peach` |
 | close | `RESULT ... ` goes to the room `team` addressed to **`owner`**, and wakes nobody — a wake to `peach` would never land |
 
 Rules that keep it clean:
@@ -49,6 +50,21 @@ Rules that keep it clean:
   JSON is where it went. Nothing is polled.
 - If she ordered inside a lane's own chat, that lane opens with `--from peach` and closes itself
   the same way.
+
+### Parameter reference - `owner`/`peach` are record addresses, never lane targets
+
+`peach` (order opener) and `owner` (room addressee) are NOT lanes: no pad, no inbox, no
+`session_bind` entry. Using either as a lane-style target makes the reply/wake land wrong or
+nowhere. The recipient of every call is fixed by the field below - pick params by this table,
+never by intuition:
+
+| call | correct params for a peach order | never do this |
+|---|---|---|
+| open (`wo_open` / `bin.wo open`) | `to`/`--lane` = the **receiving lane**; `from`/`--from` = `peach` (the opener) | `from` = the relaying lane's own name - ACK/RESULT then wake the relayer, not the record |
+| start (first `working` pad write, `bin.padlog`) | no recipient param exists: the script auto-posts the ack - `--to all` (kind `ack`) if opener is peach, `--to <ordering lane>` otherwise | hand-posting an ack with `--to owner` or `--to peach` |
+| close (`wo_close` / `bin.wo close`) | `to`/`--lane` = **your own lane** (the pad being closed - NOT the recipient), `job`/`--wo`, `summary`/`--result`, `evidence`. There is no recipient/`--from` param: the opener is read from the pad (`active_task.from`), `reply_target` maps a non-lane opener to `owner`, and the RESULT room line is posted `--to owner --kind done` with the wake intentionally skipped | `to=owner`/`to=peach` on close (unknown lane), or expecting a wake - proof is `result_to`/`origin_notify` in the close JSON + sheet |
+| room (`room_post` / `bin/room post`) | `--to owner` (`--to peach` is normalized to `owner`) = room record only; `--to all` = broadcast record only (no per-lane push - lanes read it at boot/unread). Only `--to <real lane>` pushes via `sse_dispatch` | treating `owner`/`all` as a delivery target that wakes someone |
+| dispatch (`sse_dispatch`) | `--to` = a real lane id from `registry/channels.json`, always | `--to owner` / `--to peach`: enqueues `n3:in:owner`, marks a dirty lane the waker cannot bind (no session), and strands the wake. A reply to peach is the room line above, never an SSE wake |
 
 ## 2. The doors — a pad/WO/room write has exactly one implementation
 
@@ -92,7 +108,7 @@ A question is a message, not a shell call.
 |---|---|---|
 | ask ONE lane a spec question | `room_post` `to=<lane>`, `kind=ask` | that lane's room + inbox → its chat |
 | answer a lane | `room_post` `to=<lane>`, `kind=note` | same, back to the asker |
-| tell the whole team | `room_post` `to=all` | team room + every lane's inbox |
+| tell the whole team | `room_post` `to=all` | team room record only - NO per-lane push (lanes read it at boot/unread); use a directed `to=<lane>` line when a push is needed |
 | send a typed envelope directly | `sse_dispatch` (device tool) | the target lane's inbox only |
 
 - Attach the job id (`WO-...`) when the question belongs to a work order, so the answer can
@@ -131,9 +147,13 @@ opener (`bridge-check`), which drains what piled up while the bridge was down.
 |---|---|---|
 | the order is opened | the wake text names the ordering lane and asks for the reply | `bin/wo.py open` fan-out |
 | the receiver starts | the first pad write with `working` posts one `ack` line and stamps `acked_at` | `bin/padlog.py --status working` |
-| the work is closed | a `RESULT` envelope with result + evidence goes back to the ordering lane | `bin/wo.py close` |
+| the work is closed | a `RESULT` envelope with result + evidence goes back to the ordering lane - or, when peach ordered it, a room line `to=owner` (kind `done`) with **no wake** (record only, S1.1) | `bin/wo.py close` |
 
-- When พี่พีช ordered the work, ack/result go to the team room (`to=all`) — she has no inbox.
+- When peach ordered the work, ACK and RESULT are **not** the same address: **ACK -> room `to=all`**
+  (kind `ack`, auto-posted by the first `working` pad write in `bin/padlog.py`); **RESULT -> room
+  `to=owner`** (kind `done`, posted by `bin/wo.py close` via `notify_origin`, wake intentionally
+  skipped). She has no inbox/session bind, so neither is a wake - the room lines plus
+  `acked_at` / `result_to` are the record. Never hand-route either to `peach` as if she were a lane.
 - Never chase a lane for an ack in chat: an empty `acked_at` means the lane has not started,
   and that is a fact to report, not a message to resend.
 - A test order uses a scratch pad or the lane's own pad — never a real lane's queue.

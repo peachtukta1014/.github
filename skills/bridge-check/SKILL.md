@@ -48,7 +48,7 @@ commands say `cd $HQ_ROOT`, never a literal absolute VM path (code literals are 
 ## After the opener: the woken lane boots FIRST
 
 The wake message begins with `[BOOT FIRST]`. A lane that wakes must load its identity through the
-door (`agent_boot <lane>` / `bin/om-boot <lane>`) **before its first action** — a wake is not
+one door (`agent_boot {"lane":"<lane>"}`; the program inside is `bin/om-boot <lane>`) **before its first action** — a wake is not
 permission to skip the boot.
 
 ## When to run

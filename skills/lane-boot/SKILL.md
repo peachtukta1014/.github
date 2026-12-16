@@ -29,8 +29,13 @@ two copies drift apart.
 
    | where I am | door |
    |---|---|
-   | device / chat (the normal case) | `agent_boot` (minis-tools MCP) with `lane=<lane>` |
+   | device / chat (the normal case) | `agent_boot` (minis-tools MCP) with `lane=<lane>` — **required** |
    | VM shell | `bash bin/om-boot <lane>` — **bash**, not `python3` (the file is a bash script; python3 stops on `—`) |
+
+   Both are the same program and print the same bytes: `agent_boot` only carries the call to
+   `bin/om-boot <lane>` over WS (route of record `registry/transports.json` › `boot.lifecycle`).
+   There is no third way and no second implementation — never write a boot script, never boot
+   from a hand-assembled command.
 
 3. **Read only what boot printed**: identity card, T0 card, board row, pad resume block.
    No broad paths, no pad or identity files read before boot.
@@ -88,7 +93,9 @@ relearn what the five rules already say.
 | `tea` | `บู๊ทชาเย็น` | `boot tea`, `ChaYen` |
 | `webhook` | `บู๊ทหมึกสาย` | `boot webhook`, `MuekSai` |
 
-`บู๊ท` (or `boot`) with no lane boots `jii`, the dispatcher lane.
+`บู๊ท` (or `boot`) with no lane is **refused** (exit 2 + the valid list); it used to fall
+back to `jii` until 2026-12-16 (`WO-jii-BOOTDOOR`) and that is how the wrong lane got booted.
+Name the lane, or resolve it first with `lane-id "<the words>"`.
 
 ## 4. Boot on receipt — nobody has to call you
 
