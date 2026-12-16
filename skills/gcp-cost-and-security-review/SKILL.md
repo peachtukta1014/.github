@@ -6,6 +6,16 @@ tags: [5. Ops + infra, vm, KEEP, imported]
 
 # GCP Cost & Security Review — our stack, from the VM only
 
+## How a call travels (the one route)
+
+The route is law: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`).
+
+- **Typed work** goes through the MCP gate: `tools_find` → `tools_help` → `tools_run` (id, e.g.
+  `bin.pw-run`). Every script that lands in `bin/` or `tools/` is registered automatically.
+- **Free-form shell** goes direct by job class: `ws_exec` for structured/bulk, `om-ssh` for
+  root, interactive or huge stdin. The gate never proxies an arbitrary command.
+- **Device work** goes through `device_queue` — the VM never dials the phone.
+
 A review skill, not a deploy skill: inspect what is really running in
 project `chincha-eeed6`, score it against the two checklists below, report
 findings with evidence, and change nothing unless the owner approves the

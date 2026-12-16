@@ -6,6 +6,16 @@ tags: [2. Dev discipline, vm, KEEP, imported]
 
 # Jest Testing
 
+## How a call travels (the one route)
+
+The route is law: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`).
+
+- **Typed work** goes through the MCP gate: `tools_find` → `tools_help` → `tools_run` (id, e.g.
+  `bin.pw-run`). Every script that lands in `bin/` or `tools/` is registered automatically.
+- **Free-form shell** goes direct by job class: `ws_exec` for structured/bulk, `om-ssh` for
+  root, interactive or huge stdin. The gate never proxies an arbitrary command.
+- **Device work** goes through `device_queue` — the VM never dials the phone.
+
 > **Status on this VM (checked 2026-12-10): no Jest suite exists.**
 > `rg --files $HQ_ROOT/../.. -g 'jest.config*'` → 0 files; `*.test.ts*` → 0;
 > no `package.json` declares a `jest` dependency. The 105 `*.test.*` files

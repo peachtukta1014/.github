@@ -5,6 +5,16 @@ description: "Build king-prawn on the device (iSH) with source pulled from the V
 
 # kp-build — device build, VM source
 
+## How a call travels (the one route)
+
+The route is law: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`).
+
+- **Typed work** goes through the MCP gate: `tools_find` → `tools_help` → `tools_run` (id, e.g.
+  `bin.pw-run`). Every script that lands in `bin/` or `tools/` is registered automatically.
+- **Free-form shell** goes direct by job class: `ws_exec` for structured/bulk, `om-ssh` for
+  root, interactive or huge stdin. The gate never proxies an arbitrary command.
+- **Device work** goes through `device_queue` — the VM never dials the phone.
+
 **Policy (Peach 2026-12-09):** iSH is the primary work surface. Source, records and work
 orders live on the VM. Access the VM through `om-ssh` / `ws_exec` / the MCP gate, but run
 the build on the device.

@@ -7,6 +7,16 @@ tags: [2. Dev discipline, vm, KEEP, playwright]
 
 # Web Application Testing (VM only, one door: `bin/pw-run`)
 
+## How a call travels (the one route)
+
+The route is law: `system/TOOL_CRIB.md` §0 (live: gate `channels/channel_law`).
+
+- **Typed work** goes through the MCP gate: `tools_find` → `tools_help` → `tools_run` (id, e.g.
+  `bin.pw-run`). Every script that lands in `bin/` or `tools/` is registered automatically.
+- **Free-form shell** goes direct by job class: `ws_exec` for structured/bulk, `om-ssh` for
+  root, interactive or huge stdin. The gate never proxies an arbitrary command.
+- **Device work** goes through `device_queue` — the VM never dials the phone.
+
 The browser lives on **the VM**, never on the phone. This skill is instructions plus one
 registered program; the program does the work.
 
