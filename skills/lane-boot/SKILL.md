@@ -78,7 +78,12 @@ Boot deliberately prints the identity **content** rather than a byte count: a la
 `soul.<lane> 612b` and nothing else has to read before it can act as itself.
 
 So when a chat is cleared: boot, read the pad, work. Never re-read the system to
-relearn what the five rules already say.
+relearn what the five rules already say. The app-level SOUL is injected into EVERY new
+session before a lane speaks; boot adds that lane's identity and pad, it does not
+replace the SOUL. When a wire or work-loop fact changes, fix its single source
+(`registry/transports.json` › `rules.channel_law`, re-render with
+`bin/gen_route_card.py --write`) and then the SOUL/skill summaries — otherwise eight
+channels keep acting on the old sentence long after the scripts were fixed.
 
 `bin/om-boot` reads — Thai name, English name and scope id all resolve:
 

@@ -5,6 +5,16 @@ description: "Probe the VM bridge and, when it is down, run the ONE opener. Use 
 
 # bridge-check
 
+## The wire it protects (Peach 2026-12-17)
+
+The bridge carries **one long-lived WS session**: `ws_exec` rides a single `ssh -L`
+opened by `ws_tunnel.py`; every call after that is a local HTTP POST with no new SSH
+handshake (measured: 8 `ws_exec` = 0 new sshd logins, ~1.8 s each; 8 `om-ssh` = 8
+logins, ~3.0 s each). Keepalive (`15s × 8` + TCPKeepAlive) only holds a live process —
+the **health probe is the decider**. If the app was killed the `ssh -N` dies with it;
+this opener is the single restart, then all lanes reuse it. A local port stuck in iSH
+is handled by the tunnel's port stretch, published at `/tmp/ws_tunnel.port`.
+
 ## Where it runs — directly on iSH, no gate hop, not pulled to the VM
 
 Every script in this skill — **both the probe and the opener — runs on the device (iOS iSH) as one
