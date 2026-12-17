@@ -64,14 +64,14 @@ One-line check from the device:
 
 ```sh
 python3 /var/minis/shared/tools/bin/ws_exec.py --command \
-  'cd /srv/repos/hq/vm-hq-core && bin/pw-run --url https://ko-seafood.top/ --text --json'
+  'cd "$HQ_ROOT" && bin/pw-run --url https://ko-seafood.top/ --text --json'
 ```
 
 A multi-step check → file, then script:
 
 ```sh
 # /var/minis/workspace/check.sh  (local, disposable)
-cd /srv/repos/hq/vm-hq-core
+cd "$HQ_ROOT"
 bin/pw-run --url "https://ko-seafood.top/#/billing" \
   --cookie "kp.session=$KP_TOKEN" \
   --wait "text=ยอดค้างชำระ" \
@@ -124,7 +124,7 @@ HOME=/home/ubuntu npx playwright install chromium
 
 - `pip install playwright` fails here: PEP 668 externally-managed environment.
 - `npm i -g` needs root and resolves a different HOME → prefer the directory above.
-- **Never run `npm init` / `npm i` inside `/srv/repos/hq/vm-hq-core`.** The repo's
+- **Never run `npm init` / `npm i` inside the VM repo (`$HQ_ROOT`).** The repo's
   `package.json` is `"type": "module"`, so the driver is `bin/pw_run.cjs` with a `bin/pw-run`
   shell door; an accidental install rewrites trunk `package.json`, adds `package-lock.json` and
   `node_modules/playwright` (recover with `git checkout -- package.json` + remove the lock/dirs).
@@ -135,11 +135,11 @@ The app signs in with **Firebase Auth email + password**. There is no `kp.sessio
 inject. Credentials are never written in this file, in a test script, or in a commit — read them
 from the vault at run time:
 
-`/srv/secrets/vault/env` is **`700 root:root`** — a lane user cannot read it. Run the test
+The secrets vault directory is **`700 root:root`** (its real path is in `system/SECRETS.md`, never published) — a lane user cannot read it. Run the test
 script as root through the gate (`ws_exec --root --script …`) and source the file there:
 
 ```sh
-set -a; . /srv/secrets/vault/env/king-prawn/app-accounts.env; set +a
+set -a; . "$VAULT_ROOT/env/king-prawn/app-accounts.env"; set +a
 # $KP_APP_URL  $KP_QA_AGENT_EMAIL  $KP_QA_AGENT_PASSWORD   (role admin, approved 2026-12-16)
 ```
 
@@ -159,7 +159,7 @@ await page.waitForSelector('.kp-shell');          // logged-in frame
 **API-level check — the same call the app makes, then reuse the token:**
 
 ```sh
-API=$(python3 -c 'import json;print(json.load(open("/srv/secrets/vault/env/king-prawn-firebase.env.json"))["apiKey"])')
+API=$(python3 -c 'import json,os;print(json.load(open(os.environ["KP_FIREBASE_ENV"]))["apiKey"])')
 TOKEN=$(curl -s "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=$API" \
   -H 'Content-Type: application/json' \
   -d "{\"email\":\"$KP_QA_AGENT_EMAIL\",\"password\":\"$KP_QA_AGENT_PASSWORD\",\"returnSecureToken\":true}" \
@@ -174,7 +174,7 @@ Facts that save a round-trip:
 - App data lives in Firestore database **`king-prawn`** (project `chincha-eeed6`) — app structure,
   separate from team data. A test reads the app there, never the team store.
 - Login fails? Check `approved` + `role` on `kp_users/<uid>` first (Firestore REST with
-  `/srv/secrets/vault/auth/firebase-sa.json`), before suspecting the password.
+  the service-account JSON named in `system/SECRETS.md`), before suspecting the password.
 - The members screen has **no delete button and no search filter** (verified live 2026-12-16); a
   test must not assert on controls that do not exist.
 
